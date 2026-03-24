@@ -16,7 +16,7 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-mono",
 });
 
-// ✅ metadata fica em Server Component (sem "use client")
+// TODO i18n: Traduzir title e description
 export const metadata: Metadata = {
   title: "Renan Fochetto | Front-End Developer",
   description:
@@ -30,7 +30,6 @@ export const metadata: Metadata = {
   },
 };
 
-// ✅ FIX #1: Removido maximumScale para permitir zoom (WCAG 1.4.4)
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -41,15 +40,14 @@ export default function RootLayout({
                                    }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // TODO i18n: Substituir lang="en" por lang={locale} após implementar LocaleProvider
   return (
     <html lang="en" suppressHydrationWarning>
     <body
       className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} font-sans antialiased bg-background`}
       suppressHydrationWarning
     >
-    {/* ✅ FIX #2: Skip Link (agora como componente separado) */}
     <SkipLink />
-
     <ThemeProvider defaultTheme="dark" storageKey="rf-theme">
       <DynamicFaviconProvider>{children}</DynamicFaviconProvider>
     </ThemeProvider>

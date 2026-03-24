@@ -1,17 +1,9 @@
 import { getLocaleContent, type Locale } from "./i18n";
 
-// ============================================================================
-// LOCALE CONFIGURATION
-// ============================================================================
-
-// TODO: Substituir por Context/State quando implementar troca de idioma
+// TODO i18n: Substituir por useLocale() hook
 export const CURRENT_LOCALE: Locale = "en";
 
 const content = getLocaleContent(CURRENT_LOCALE);
-
-// ============================================================================
-// TYPES
-// ============================================================================
 
 export interface Project {
   id: number;
@@ -25,10 +17,6 @@ export interface Project {
     github?: string;
   };
 }
-
-// ============================================================================
-// PROJECTS DATA
-// ============================================================================
 
 export const PROJECTS: Project[] = [
   {
@@ -77,18 +65,6 @@ export const PROJECTS: Project[] = [
     links: {
       site: "https://organo-ashen-nu.vercel.app",
       github: "https://github.com/renanfochetto/react-components-advanced",
-    },
-  },
-  {
-    id: 5,
-    title: "Audiobook Dom Casmurro",
-    description: content.projectDescriptions.domcasmurro,
-    tags: ["Angular", "TypeScript", "HTML", "CSS"],
-    year: "2024",
-    featured: false,
-    links: {
-      site: "https://dom-casmurro-audiobook.vercel.app",
-      github: "https://github.com/renanfochetto/dom-casmurro-audiobook",
     },
   },
 ];

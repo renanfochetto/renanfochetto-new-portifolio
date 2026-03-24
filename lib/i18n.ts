@@ -1,12 +1,4 @@
-// ============================================================================
-// MASTER I18N FILE - Todas as traduções do portfolio
-// ============================================================================
-
 export type Locale = "pt" | "en" | "es";
-
-// ============================================================================
-// ACCESSIBILITY LABELS (ARIA, Skip Links, Screen Reader)
-// ============================================================================
 
 export const A11Y_LABELS = {
   pt: {
@@ -18,6 +10,9 @@ export const A11Y_LABELS = {
     currentTheme: "Tema atual",
     lightMode: "Modo claro",
     darkMode: "Modo escuro",
+    scrollToNextSection: "Rolar para a próxima seção",
+    viewTechList: "Ver lista de tecnologias",
+    hideTechList: "Ocultar lista de tecnologias",
   },
   en: {
     skipToContent: "Skip to main content",
@@ -28,6 +23,9 @@ export const A11Y_LABELS = {
     currentTheme: "Current theme",
     lightMode: "Light mode",
     darkMode: "Dark mode",
+    scrollToNextSection: "Scroll to next section",
+    viewTechList: "View tech list",
+    hideTechList: "Hide tech list",
   },
   es: {
     skipToContent: "Saltar al contenido principal",
@@ -38,12 +36,11 @@ export const A11Y_LABELS = {
     currentTheme: "Tema actual",
     lightMode: "Modo claro",
     darkMode: "Modo oscuro",
+    scrollToNextSection: "Desplazar a la siguiente sección",
+    viewTechList: "Ver lista de tecnologías",
+    hideTechList: "Ocultar lista de tecnologías",
   },
 } as const;
-
-// ============================================================================
-// UI LABELS (Header, Buttons, Common)
-// ============================================================================
 
 export const UI_LABELS = {
   pt: {
@@ -81,10 +78,6 @@ export const UI_LABELS = {
   },
 } as const;
 
-// ============================================================================
-// NAVIGATION
-// ============================================================================
-
 export const NAV_LABELS = {
   pt: {
     tech: "Tecnologia",
@@ -103,10 +96,6 @@ export const NAV_LABELS = {
   },
 } as const;
 
-// ============================================================================
-// SOCIAL LINKS
-// ============================================================================
-
 export const SOCIAL_LABELS = {
   pt: {
     github: "GitHub",
@@ -121,10 +110,6 @@ export const SOCIAL_LABELS = {
     linkedin: "LinkedIn",
   },
 } as const;
-
-// ============================================================================
-// HERO SECTION
-// ============================================================================
 
 export const HERO_CONTENT = {
   pt: {
@@ -153,10 +138,6 @@ export const HERO_CONTENT = {
   },
 } as const;
 
-// ============================================================================
-// TECHNOLOGY SECTION
-// ============================================================================
-
 export const TECH_CONTENT = {
   pt: {
     tag: "// Tecnologia",
@@ -181,10 +162,6 @@ export const TECH_CONTENT = {
   },
 } as const;
 
-// ============================================================================
-// PROJECTS SECTION
-// ============================================================================
-
 export const PROJECTS_CONTENT = {
   pt: {
     tag: "// Projetos",
@@ -208,10 +185,6 @@ export const PROJECTS_CONTENT = {
       "Trabajos que he entregado, combinando rendimiento, accesibilidad y diseño.",
   },
 } as const;
-
-// ============================================================================
-// CONTACT SECTION
-// ============================================================================
 
 export const CONTACT_CONTENT = {
   pt: {
@@ -276,10 +249,6 @@ export const CONTACT_CONTENT = {
   },
 } as const;
 
-// ============================================================================
-// PROJECT DESCRIPTIONS (títulos mantidos originais, apenas descrições traduzidas)
-// ============================================================================
-
 export const PROJECT_DESCRIPTIONS = {
   pt: {
     caiofochetto:
@@ -290,8 +259,6 @@ export const PROJECT_DESCRIPTIONS = {
       "Desafio de performance transformado em showcase de otimização. Cada interação—de busca a filtro—demonstra as melhores práticas do React: memoização, lazy loading e otimização de renderização trabalhando em harmonia.",
     organo:
       "O que começou como uma ferramenta de visualização de equipes se tornou uma masterclass em design de componentes React. Arquitetura limpa onde cada componente é reutilizável, cada transição de estado é previsível.",
-    domcasmurro:
-      "Tornando a literatura clássica brasileira acessível para audiências modernas. Áudio e texto sincronizados criam uma experiência imersiva que une leitura tradicional com hábitos digitais contemporâneos.",
   },
   en: {
     caiofochetto:
@@ -302,8 +269,6 @@ export const PROJECT_DESCRIPTIONS = {
       "Performance challenge turned into optimization showcase. Every interaction—from search to filter—demonstrates React best practices: memoization, lazy loading, and render optimization working in harmony.",
     organo:
       "What started as a team visualization tool became a masterclass in React component design. Clean architecture where every component is reusable, every state transition is predictable.",
-    domcasmurro:
-      "Making Brazilian classic literature accessible to modern audiences. Synchronized audio and text create an immersive experience that bridges traditional reading with contemporary digital habits.",
   },
   es: {
     caiofochetto:
@@ -314,14 +279,8 @@ export const PROJECT_DESCRIPTIONS = {
       "Desafío de rendimiento convertido en showcase de optimización. Cada interacción—desde búsqueda hasta filtro—demuestra las mejores prácticas de React: memoización, lazy loading y optimización de renderizado trabajando en armonía.",
     organo:
       "Lo que comenzó como una herramienta de visualización de equipos se convirtió en una masterclass en diseño de componentes React. Arquitectura limpia donde cada componente es reutilizable, cada transición de estado es predecible.",
-    domcasmurro:
-      "Haciendo la literatura clásica brasileña accesible para audiencias modernas. Audio y texto sincronizados crean una experiencia inmersiva que une la lectura tradicional con hábitos digitales contemporáneos.",
   },
 } as const;
-
-// ============================================================================
-// TECH CATEGORIES (nomes de techs mantidos originais, apenas categorias traduzidas)
-// ============================================================================
 
 export const TECH_CATEGORIES = {
   pt: {
@@ -358,10 +317,6 @@ export const TECH_CATEGORIES = {
     automation: "Automatización",
   },
 } as const;
-
-// ============================================================================
-// HELPER FUNCTION
-// ============================================================================
 
 export const getLocaleContent = (locale: Locale = "en") => ({
   ui: UI_LABELS[locale],

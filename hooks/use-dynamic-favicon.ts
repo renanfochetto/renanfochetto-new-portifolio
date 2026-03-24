@@ -1,17 +1,13 @@
-// hooks/use-dynamic-favicon.ts
-'use client';
+"use client";
 
-import { useEffect } from 'react';
-import { useTheme } from '@/components/providers/theme-provider'; // ← Path correto?
+import { useEffect } from "react";
+import { useTheme } from "@/components/providers/theme-provider";
 
 export function useDynamicFavicon() {
   const { resolvedTheme } = useTheme();
 
   useEffect(() => {
-
-    if (!resolvedTheme) {
-      return;
-    }
+    if (!resolvedTheme) return;
 
     const updateFavicon = (isDark: boolean) => {
       const favicon = document.querySelector<HTMLLinkElement>(
@@ -19,14 +15,14 @@ export function useDynamicFavicon() {
       );
 
       if (!favicon) {
-        console.warn('❌ Dynamic favicon: <link rel="icon"> not found');
+        console.warn("❌ Dynamic favicon: <link rel=\"icon\"> not found");
         return;
       }
 
-      const newHref = isDark ? '/favicon-dark.svg' : '/favicon-light.svg';
+      const newHref = isDark ? "/favicon-dark.svg" : "/favicon-light.svg";
       favicon.href = newHref;
     };
 
-    updateFavicon(resolvedTheme === 'dark');
+    updateFavicon(resolvedTheme === "dark");
   }, [resolvedTheme]);
 }

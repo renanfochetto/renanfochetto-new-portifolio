@@ -32,8 +32,9 @@ export function BrandLogo({
           className={`${symbolSizes[size]} font-mono text-primary font-semibold tracking-tighter transition-all ${
             asLink ? "group-hover:scale-110" : ""
           }`}
+          aria-hidden="true"
         >
-          {'</>'}
+          {"</>"}
         </span>
       )}
       <span className={`font-mono ${sizeClasses[size]} text-foreground`}>
@@ -47,6 +48,7 @@ export function BrandLogo({
       <a
         href="#hero"
         className={`flex items-center gap-2 group cursor-pointer transition-transform active:scale-[0.97] ${className}`}
+        aria-label="Renan Fochetto - Go to top"
       >
         {content}
       </a>
