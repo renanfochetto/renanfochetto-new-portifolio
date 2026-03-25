@@ -7,12 +7,12 @@ import {
   CATEGORY_POSITIONS,
   TECH_LEVELS,
   CATEGORY_LABELS,
-  type TechConfig,
+  type TechStack,
   type TechLevel,
   type TechCategory,
-} from "@/lib/tech-config";
+} from "@/data/tech-stack";
 
-interface TechWithPosition extends TechConfig {
+interface TechWithPosition extends TechStack {
   x: number;
   y: number;
 }
@@ -43,11 +43,13 @@ interface ExternalSelectionRequest {
 interface TechConstellationProps {
   externalSelectionRequest?: ExternalSelectionRequest | null;
   onSelectedTechsChange?: (selectedTechNames: string[]) => void;
+  instructions?: string;
 }
 
 export function TechConstellation({
                                     externalSelectionRequest = null,
                                     onSelectedTechsChange,
+                                    instructions = "Hover to reveal • Click techs to highlight • Click categories to filter",
                                   }: TechConstellationProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -589,10 +591,7 @@ export function TechConstellation({
         className="absolute top-4 left-0 right-0 text-center text-xs text-slate-400 font-mono hidden md:block"
         aria-hidden="true"
       >
-        <div>
-          Hover to reveal • Click techs to highlight • Click categories to
-          filter
-        </div>
+        <div>{instructions}</div>
       </div>
     </div>
   );

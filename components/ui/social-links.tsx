@@ -1,5 +1,5 @@
 import { Github, Linkedin } from "lucide-react";
-import { SOCIAL_LINKS } from "@/lib/constants";
+import { SOCIAL_LINKS } from "@/data/constants";
 
 const iconMap = {
   github: Github,

@@ -1,4 +1,4 @@
-import { getLocaleContent, type Locale } from "./i18n";
+import { getLocaleContent, type Locale } from "../lib/i18n";
 
 // TODO i18n: Substituir por useLocale() hook
 export const CURRENT_LOCALE: Locale = "en";
@@ -18,7 +18,7 @@ export type TechCategory =
   | "infrastructure"
   | "automation";
 
-export interface TechConfig {
+export interface TechStack {
   id: string;
   name: string;
   category: TechCategory;
@@ -31,7 +31,7 @@ export const TECH_LEVELS: Record<TechLevel, { size: number; glow: number }> = {
   working: { size: 1.5, glow: 10 },
 };
 
-export const TECH_CONFIG: TechConfig[] = [
+export const TECH_CONFIG: TechStack[] = [
   { id: "html", name: "HTML", category: "core", level: "fluent" },
   { id: "css", name: "CSS", category: "core", level: "fluent" },
   { id: "javascript", name: "JavaScript", category: "core", level: "fluent" },

@@ -3,15 +3,16 @@
 import { useEffect, useState } from "react";
 import { ArrowDown, Mail } from "lucide-react";
 import { SocialLinks } from "@/components/ui/social-links";
-import { CONTACT_EMAIL } from "@/lib/constants";
+import { CONTACT_EMAIL } from "@/data/constants";
 import { getLocaleContent, type Locale } from "@/lib/i18n";
 
-// TODO i18n: Substituir por useLocale() hook
-const CURRENT_LOCALE: Locale = "en";
+type HeroSectionProps = {
+  locale: Locale;
+};
 
-export function HeroSection() {
+export function HeroSection({ locale }: HeroSectionProps) {
   const [mounted, setMounted] = useState(false);
-  const content = getLocaleContent(CURRENT_LOCALE);
+  const content = getLocaleContent(locale);
   const { hero, ui, a11y } = content;
 
   useEffect(() => {
@@ -81,7 +82,7 @@ export function HeroSection() {
                 {keyword}
               </span>
               {index < hero.keywords.length - 1 &&
-                (index === hero.keywords.length - 2 ? ", and " : ", ")}
+                (index === hero.keywords.length - 2 ? `, ${ui.and} ` : ", ")}
             </span>
           ))}
           .

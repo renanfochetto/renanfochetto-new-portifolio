@@ -3,18 +3,20 @@
 import { useEffect, useRef, useState, type ComponentType } from "react";
 import { TechConstellation } from "../ui/tech-constellation";
 import { TechList } from "../ui/tech-list";
+import { TechMobile } from "../ui/tech-mobile";
 import { Reveal } from "@/components/ui/reveal";
 import type { TechListProps } from "../ui/tech-list";
 import { getLocaleContent, type Locale } from "@/lib/i18n";
 import { ChevronDown } from "lucide-react";
 
-// TODO i18n: Substituir por useLocale() hook
-const CURRENT_LOCALE: Locale = "en";
-
 const InteractiveTechList = TechList as ComponentType<TechListProps>;
 
-export function TechSection() {
-  const content = getLocaleContent(CURRENT_LOCALE);
+type TechSectionProps = {
+  locale: Locale;
+};
+
+export function TechSection({ locale }: TechSectionProps) {
+  const content = getLocaleContent(locale);
   const { tech, a11y } = content;
 
   const [showListOnDesktop, setShowListOnDesktop] = useState(false);
@@ -110,6 +112,7 @@ export function TechSection() {
               <TechConstellation
                 externalSelectionRequest={externalSelectionRequest}
                 onSelectedTechsChange={setSelectedTechNames}
+                instructions={tech.constellationInstructions}
               />
 
               <div
@@ -161,9 +164,7 @@ export function TechSection() {
                 className="w-full px-8 py-3 flex items-center justify-center gap-2 text-sm font-medium text-slate-300 hover:text-white transition-all duration-200 cursor-pointer focus:outline-none focus-visible:bg-slate-700 focus-visible:text-white"
               >
                 <span>
-                  {showListOnDesktop
-                    ? a11y.hideTechList
-                    : a11y.viewTechList}
+                  {showListOnDesktop ? a11y.hideTechList : a11y.viewTechList}
                 </span>
                 <ChevronDown
                   className={`h-4 w-4 transition-transform duration-300 ${
@@ -178,12 +179,7 @@ export function TechSection() {
 
         <Reveal animation="fadeUp" delay={200} threshold={0.2}>
           <div className="md:hidden">
-            <div className="rounded-2xl border border-slate-700/60 bg-black p-6">
-              <InteractiveTechList
-                onTechClick={handleTechListClick}
-                selectedTechNames={selectedTechNames}
-              />
-            </div>
+            <TechMobile />
           </div>
         </Reveal>
       </div>

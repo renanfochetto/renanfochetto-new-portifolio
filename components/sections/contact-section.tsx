@@ -1,15 +1,16 @@
 "use client";
 
-import { Mail, Zap, ArrowUpRight } from "lucide-react";
+import { Mail, Zap, ArrowUpRight, Share2 } from "lucide-react";
 import { SocialLinks } from "@/components/ui/social-links";
 import { Reveal } from "@/components/ui/reveal";
 import { getLocaleContent, type Locale } from "@/lib/i18n";
 
-// TODO i18n: Substituir por useLocale() hook
-const CURRENT_LOCALE: Locale = "en";
+type ContactSectionProps = {
+  locale: Locale;
+};
 
-export function ContactSection() {
-  const content = getLocaleContent(CURRENT_LOCALE);
+export function ContactSection({ locale }: ContactSectionProps) {
+  const content = getLocaleContent(locale);
   const { contact } = content;
 
   return (
@@ -80,8 +81,14 @@ export function ContactSection() {
         </div>
 
         <Reveal animation="fadeUp" delay={500} threshold={0.2}>
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6 p-6 rounded-2xl border border-border bg-card transition-all duration-300 shadow-[0_0_12px_rgba(0,0,0,0.15)] hover:shadow-[0_0_20px_rgba(0,0,0,0.25)] hover:border-primary/50 dark:shadow-[0_0_12px_rgba(0,255,227,0.08)] dark:hover:shadow-[0_0_20px_rgba(0,255,227,0.15)] dark:hover:border-[rgba(0,255,227,0.5)]">
-            <p className="text-foreground">{contact.social.text}</p>
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 p-6 rounded-2xl border border-border bg-card transition-all duration-300 shadow-[0_0_12px_rgba(0,0,0,0.15)] hover:shadow-[0_0_20px_rgba(0,0,0,0.25)] hover:border-primary/50 dark:shadow-[0_0_12px_rgba(0,255,227,0.08)] dark:hover:shadow-[0_0_20px_rgba(0,255,227,0.15)] dark:hover:border-[rgba(0,255,227,0.5)]">
+            <div className="flex items-center gap-3">
+              <Share2
+                className="w-5 h-5 text-primary flex-shrink-0"
+                aria-hidden="true"
+              />
+              <p className="text-foreground">{contact.social.text}</p>
+            </div>
             <SocialLinks variant="default" />
           </div>
         </Reveal>

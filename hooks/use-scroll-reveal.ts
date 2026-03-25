@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { SCROLL_REVEAL_THRESHOLD } from "@/lib/animation-config";
+import { SCROLL_REVEAL_THRESHOLD } from "@/config/animation-config";
 
 export interface UseScrollRevealOptions {
   threshold?: number;

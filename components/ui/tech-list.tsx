@@ -1,13 +1,13 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { TechIcon } from "@/components/ui/tech-icon";
 import {
   TECH_CONFIG,
   CATEGORY_LABELS,
   CATEGORY_COLORS,
   type TechCategory,
-} from "@/lib/tech-config";
+} from "@/data/tech-stack";
 
 export interface TechListProps {
   className?: string;
@@ -20,6 +20,8 @@ export function TechList({
                            onTechClick,
                            selectedTechNames = [],
                          }: TechListProps) {
+  const [activeCategories, setActiveCategories] = useState<TechCategory[]>([]);
+
   const techByCategory = TECH_CONFIG.reduce(
     (acc, tech) => {
       if (!acc[tech.category]) {
@@ -33,9 +35,9 @@ export function TechList({
 
   const categoryOrder: TechCategory[] = [
     "core",
+    "framework",
     "mobile",
     "styling",
-    "framework",
     "testing",
     "backend",
     "devtools",
@@ -110,50 +112,104 @@ export function TechList({
       </div>
 
       <div className="md:hidden space-y-6">
-        {categoryOrder.map((category) => {
-          const techs = techByCategory[category];
-          if (!techs || techs.length === 0) return null;
+        <div className="flex flex-wrap gap-2 justify-center">
+          {categoryOrder.map((category) => {
+            const techs = techByCategory[category];
+            if (!techs || techs.length === 0) return null;
 
-          return (
-            <div key={category}>
-              <h3 className="flex items-center gap-2 text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">
+            const isActive = activeCategories.includes(category);
+
+            return (
+              <button
+                key={category}
+                type="button"
+                onClick={() => {
+                  if (isActive) {
+                    setActiveCategories((prev) =>
+                      prev.filter((c) => c !== category)
+                    );
+                  } else {
+                    setActiveCategories((prev) => [...prev, category]);
+                  }
+                }}
+                className={`flex items-center gap-2 px-3 py-1.5 rounded-full whitespace-nowrap transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/40 ${
+                  isActive
+                    ? "shadow-md"
+                    : "bg-slate-800/50 dark:bg-slate-800/50 bg-slate-200/50 text-slate-400 dark:text-slate-400 text-slate-600 hover:bg-slate-800/70 dark:hover:bg-slate-800/70 hover:bg-slate-300/70"
+                }`}
+                style={
+                  isActive
+                    ? {
+                      backgroundColor: `${CATEGORY_COLORS[category]}20`,
+                      color: CATEGORY_COLORS[category],
+                      borderColor: `${CATEGORY_COLORS[category]}40`,
+                      borderWidth: "1px",
+                    }
+                    : {}
+                }
+              >
                 <span
-                  aria-hidden="true"
-                  className="inline-block h-2 w-2 rounded-full shrink-0"
+                  className="w-2 h-2 rounded-full"
                   style={{ backgroundColor: CATEGORY_COLORS[category] }}
+                  aria-hidden="true"
                 />
-                {CATEGORY_LABELS[category]}
-              </h3>
+                <span className="text-xs font-medium">
+                  {CATEGORY_LABELS[category]}
+                </span>
+              </button>
+            );
+          })}
+        </div>
 
-              <div className="flex flex-wrap gap-2">
-                {techs.map((tech) => {
-                  const isSelected = selectedTechNames.includes(tech.name);
+        <div
+          className="grid gap-4 justify-items-center"
+          style={{
+            gridTemplateColumns: "repeat(auto-fit, minmax(70px, 1fr))",
+          }}
+        >
+          {TECH_CONFIG.map((tech) => {
+            const isSelected = selectedTechNames.includes(tech.name);
+            const isHighlighted =
+              activeCategories.length === 0 ||
+              activeCategories.includes(tech.category);
 
-                  return (
-                    <button
-                      key={tech.id}
-                      type="button"
-                      onClick={() => onTechClick?.(tech.name)}
-                      disabled={!onTechClick}
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-900/70 text-slate-200 text-sm transition-colors ${
-                        onTechClick
-                          ? "cursor-pointer hover:bg-slate-800/80 active:scale-[0.99] active:duration-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/40"
-                          : ""
-                      } ${isSelected ? "ring-1 ring-emerald-400/50" : ""}`}
-                      aria-pressed={isSelected}
-                    >
-                      <TechIcon
-                        name={tech.id}
-                        className="h-3.5 w-auto opacity-70 invert"
-                      />
-                      {tech.name}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          );
-        })}
+            return (
+              <button
+                key={tech.id}
+                type="button"
+                onClick={() => onTechClick?.(tech.name)}
+                disabled={!onTechClick}
+                className={`group flex flex-col items-center gap-2 transition-all ${
+                  onTechClick
+                    ? "cursor-pointer active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/40 rounded-lg"
+                    : ""
+                } ${isHighlighted ? "opacity-100" : "opacity-30"}`}
+                aria-pressed={isSelected}
+              >
+                <div className="relative">
+                  <TechIcon
+                    name={tech.id}
+                    className="h-12 w-12 opacity-90 transition-transform group-hover:scale-110 dark:invert"
+                  />
+                  {isSelected && (
+                    <div
+                      className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full"
+                      style={{
+                        backgroundColor: CATEGORY_COLORS[tech.category],
+                        boxShadow: `0 0 8px ${CATEGORY_COLORS[tech.category]}`,
+                      }}
+                      aria-hidden="true"
+                    />
+                  )}
+                </div>
+
+                <span className="text-xs text-center leading-tight font-medium text-slate-800 dark:text-slate-300">
+                  {tech.name}
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </div>
     </div>
   );

@@ -8,7 +8,7 @@ import {
 import {
   ANIMATION_DURATIONS,
   ANIMATION_EASINGS,
-} from "@/lib/animation-config";
+} from "@/config/animation-config";
 
 export type RevealAnimation =
   | "fadeIn"

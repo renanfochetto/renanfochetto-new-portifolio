@@ -1,5 +1,50 @@
 export type Locale = "pt" | "en" | "es";
 
+export const METADATA = {
+  pt: {
+    title: "Renan Fochetto | Desenvolvedor Front-End",
+    description:
+      "Desenvolvedor Front-End especializado em criar experiências digitais intuitivas e envolventes com código limpo, confiável e eficiente.",
+    keywords: [
+      "front-end",
+      "desenvolvedor",
+      "react",
+      "typescript",
+      "next.js",
+      "tailwind",
+    ] as string[],
+    author: "Renan Fochetto",
+  },
+  en: {
+    title: "Renan Fochetto | Front-End Developer",
+    description:
+      "Front-End Developer specializing in creating intuitive and engaging digital experiences with clean, reliable, and efficient code.",
+    keywords: [
+      "front-end",
+      "developer",
+      "react",
+      "typescript",
+      "next.js",
+      "tailwind",
+    ] as string[],
+    author: "Renan Fochetto",
+  },
+  es: {
+    title: "Renan Fochetto | Desarrollador Front-End",
+    description:
+      "Desarrollador Front-End especializado en crear experiencias digitales intuitivas y atractivas con código limpo, confiable y eficiente.",
+    keywords: [
+      "front-end",
+      "desarrollador",
+      "react",
+      "typescript",
+      "next.js",
+      "tailwind",
+    ] as string[],
+    author: "Renan Fochetto",
+  },
+} as const;
+
 export const A11Y_LABELS = {
   pt: {
     skipToContent: "Pular para o conteúdo principal",
@@ -53,6 +98,7 @@ export const UI_LABELS = {
     darkMode: "Modo escuro",
     switchToLight: "Mudar para modo claro",
     switchToDark: "Mudar para modo escuro",
+    and: "e",
   },
   en: {
     getInTouch: "Get in touch",
@@ -64,6 +110,7 @@ export const UI_LABELS = {
     darkMode: "Dark mode",
     switchToLight: "Switch to light mode",
     switchToDark: "Switch to dark mode",
+    and: "and",
   },
   es: {
     getInTouch: "Contáctame",
@@ -75,6 +122,7 @@ export const UI_LABELS = {
     darkMode: "Modo oscuro",
     switchToLight: "Cambiar a modo claro",
     switchToDark: "Cambiar a modo oscuro",
+    and: "y",
   },
 } as const;
 
@@ -145,6 +193,8 @@ export const TECH_CONTENT = {
     titleHighlight: "por trás do trabalho",
     subtitle:
       "Um conjunto selecionado de linguagens, frameworks e ferramentas que uso para construir aplicações performáticas, acessíveis e bem projetadas.",
+    constellationInstructions:
+      "Passe o mouse para revelar • Clique nas tecnologias para destacar • Clique nas categorias para filtrar",
   },
   en: {
     tag: "// Technology",
@@ -152,6 +202,8 @@ export const TECH_CONTENT = {
     titleHighlight: "behind the work",
     subtitle:
       "A curated set of languages, frameworks, and tools I use to build performant, accessible, and well-designed applications.",
+    constellationInstructions:
+      "Hover to reveal • Click techs to highlight • Click categories to filter",
   },
   es: {
     tag: "// Tecnología",
@@ -159,6 +211,8 @@ export const TECH_CONTENT = {
     titleHighlight: "detrás del trabajo",
     subtitle:
       "Un conjunto seleccionado de lenguajes, frameworks y herramientas que uso para construir aplicaciones eficientes, accesibles y bien diseñadas.",
+    constellationInstructions:
+      "Pasa el cursor para revelar • Haz clic en las tecnologías para destacar • Haz clic en las categorías para filtrar",
   },
 } as const;
 
@@ -169,6 +223,7 @@ export const PROJECTS_CONTENT = {
     titleHighlight: "à produção",
     subtitle:
       "Trabalhos que entreguei, combinando performance, acessibilidade e design.",
+    featured: "Destaque",
   },
   en: {
     tag: "// Projects",
@@ -176,6 +231,7 @@ export const PROJECTS_CONTENT = {
     titleHighlight: "to production",
     subtitle:
       "Work I've shipped, combining performance, accessibility, and design.",
+    featured: "Featured",
   },
   es: {
     tag: "// Proyectos",
@@ -183,6 +239,7 @@ export const PROJECTS_CONTENT = {
     titleHighlight: "a la producción",
     subtitle:
       "Trabajos que he entregado, combinando rendimiento, accesibilidad y diseño.",
+    featured: "Destacado",
   },
 } as const;
 
@@ -278,7 +335,7 @@ export const PROJECT_DESCRIPTIONS = {
     aluroni:
       "Desafío de rendimiento convertido en showcase de optimización. Cada interacción—desde búsqueda hasta filtro—demuestra las mejores prácticas de React: memoización, lazy loading y optimización de renderizado trabajando en armonía.",
     organo:
-      "Lo que comenzó como una herramienta de visualización de equipos se convirtió en una masterclass en diseño de componentes React. Arquitectura limpia donde cada componente es reutilizable, cada transición de estado es predecible.",
+      "Lo que comenzó como una herramienta de visualización de equipos se convirtió en una masterclass en diseño de componentes React. Arquitectura limpa donde cada componente es reutilizable, cada transición de estado es predecible.",
   },
 } as const;
 
@@ -319,6 +376,7 @@ export const TECH_CATEGORIES = {
 } as const;
 
 export const getLocaleContent = (locale: Locale = "en") => ({
+  metadata: METADATA[locale],
   ui: UI_LABELS[locale],
   nav: NAV_LABELS[locale],
   social: SOCIAL_LABELS[locale],

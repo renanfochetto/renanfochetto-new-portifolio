@@ -2,19 +2,21 @@
 
 import { useState } from "react";
 import { ExternalLink, Github, ChevronDown } from "lucide-react";
-import { PROJECTS } from "@/lib/projects-config";
+import { getProjects } from "@/data/projects";
 import { ProjectTag } from "@/components/ui/project-tag";
 import { Reveal, RevealStagger } from "@/components/ui/reveal";
 import { getLocaleContent, type Locale } from "@/lib/i18n";
 
-// TODO i18n: Substituir por useLocale() hook
-const CURRENT_LOCALE: Locale = "en";
+type ProjectsSectionProps = {
+  locale: Locale;
+};
 
-export function ProjectsSection() {
+export function ProjectsSection({ locale }: ProjectsSectionProps) {
   const [showAll, setShowAll] = useState(false);
 
-  const content = getLocaleContent(CURRENT_LOCALE);
-  const { projects: projectsContent, ui, a11y } = content;
+  const content = getLocaleContent(locale);
+  const { projects: projectsContent, ui } = content;
+  const PROJECTS = getProjects(locale);
 
   const featuredProjects = PROJECTS.filter((p) => p.featured);
   const otherProjects = PROJECTS.filter((p) => !p.featured);
@@ -89,7 +91,9 @@ export function ProjectsSection() {
                           {project.title}
                         </h3>
                         {project.featured && (
-                          <ProjectTag variant="featured">Featured</ProjectTag>
+                          <ProjectTag variant="featured">
+                            {projectsContent.featured}
+                          </ProjectTag>
                         )}
                       </div>
                       <p className="text-muted-foreground text-sm md:text-base leading-relaxed mb-4 max-w-2xl">

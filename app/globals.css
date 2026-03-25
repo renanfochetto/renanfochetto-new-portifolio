@@ -63,6 +63,7 @@
 
   html {
     scroll-behavior: smooth;
+    scrollbar-gutter: stable;
     scrollbar-width: thin;
     scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
   }
@@ -109,6 +110,22 @@
       animation-duration: 1ms;
       animation-iteration-count: 1;
       transition-duration: 1ms;
+    }
+  }
+}
+
+@layer utilities {
+  .header-desktop-only {
+    display: none !important;
+  }
+
+  @media (min-width: 900px) {
+    .header-desktop-only {
+      display: flex !important;
+    }
+
+    .header-mobile-only {
+      display: none !important;
     }
   }
 }
