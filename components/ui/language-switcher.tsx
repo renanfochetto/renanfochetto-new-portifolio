@@ -78,7 +78,7 @@ function DesktopSwitcher({ currentLocale }: { currentLocale: Locale }) {
       <div
         role="listbox"
         aria-label="Language options"
-        className={`absolute right-0 top-full mt-3 min-w-36 rounded-md border border-border/70 bg-card/95 p-0.5 backdrop-blur-sm shadow-[0_8px_20px_rgba(0,0,0,0.14)] dark:shadow-[0_0_14px_rgba(0,255,227,0.1)] transition-all duration-200 origin-top-right ${
+        className={`absolute right-0 top-full mt-2 min-w-32 rounded-md border border-border/60 bg-card/90 p-1 backdrop-blur-sm shadow-[0_4px_12px_rgba(0,0,0,0.1)] dark:shadow-[0_0_10px_rgba(0,255,227,0.08)] transition-all duration-200 origin-top-right ${
           isOpen
             ? "opacity-100 scale-100 pointer-events-auto"
             : "opacity-0 scale-95 pointer-events-none"
@@ -92,10 +92,10 @@ function DesktopSwitcher({ currentLocale }: { currentLocale: Locale }) {
               key={locale}
               href={`/${locale}`}
               onClick={() => setIsOpen(false)}
-              className={`flex w-full items-center rounded-md px-2.5 py-1.5 text-sm font-medium transition-all duration-200 active:scale-95 ${
+              className={`flex w-full items-center rounded-[8px] px-2 py-1 text-sm font-medium transition-all duration-200 active:scale-95 ${
                 isActive
-                  ? "bg-primary text-foreground dark:text-black"
-                  : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+                  ? "bg-primary text-black"
+                  : "text-foreground/70 hover:bg-secondary hover:text-foreground"
               }`}
               role="option"
               aria-selected={isActive}
@@ -110,10 +110,12 @@ function DesktopSwitcher({ currentLocale }: { currentLocale: Locale }) {
 }
 
 function MobileSwitcher({ currentLocale }: { currentLocale: Locale }) {
+  const currentLocaleIndex = i18n.locales.indexOf(currentLocale);
+  const safeLocaleIndex = currentLocaleIndex >= 0 ? currentLocaleIndex : 0;
   const mobileLocaleIndicatorClass =
-    currentLocale === "pt"
+    safeLocaleIndex === 0
       ? "translate-x-0"
-      : currentLocale === "en"
+      : safeLocaleIndex === 1
         ? "translate-x-full"
         : "translate-x-[200%]";
 
@@ -134,7 +136,7 @@ function MobileSwitcher({ currentLocale }: { currentLocale: Locale }) {
               className={`relative z-10 inline-flex items-center justify-center rounded-md px-2.5 py-2 text-center text-sm leading-none font-semibold whitespace-nowrap transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95 ${
                 isActive
                   ? "text-black [text-shadow:none]"
-                  : "text-muted-foreground hover:-translate-y-0.5 hover:text-primary"
+                  : "text-foreground/70 hover:-translate-y-0.5 hover:text-foreground"
               }`}
               aria-pressed={isActive}
               aria-label={`Switch language to ${getLocaleLabel(locale)}`}

@@ -119,7 +119,26 @@
     display: none !important;
   }
 
+  .tech-desktop-only {
+    display: none !important;
+  }
+
+  .tech-mobile-only {
+    display: block !important;
+  }
+
+  @media (min-width: 520px) {
+    .tech-desktop-only {
+      display: block !important;
+    }
+
+    .tech-mobile-only {
+      display: none !important;
+    }
+  }
+
   @media (min-width: 900px) {
+
     .header-desktop-only {
       display: flex !important;
     }

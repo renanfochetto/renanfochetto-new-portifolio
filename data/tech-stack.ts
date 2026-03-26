@@ -109,9 +109,9 @@ export const CATEGORY_POSITIONS: Record<
   backend: { cx: 0.75, cy: 0.35 },
   testing: { cx: 0.36, cy: 0.55 },
   devtools: { cx: 0.52, cy: 0.7 },
-  infrastructure: { cx: 0.8, cy: 0.81 },
+  infrastructure: { cx: 0.88, cy: 0.67 },
   styling: { cx: 0.3, cy: 0.8 },
-  automation: { cx: 0.7, cy: 0.82 },
+  automation: { cx: 0.2, cy: 0.62 },
 };
 
 export const CATEGORY_LABELS: Record<TechCategory, string> = {

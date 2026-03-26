@@ -107,7 +107,7 @@ export function TechSection({ locale }: TechSectionProps) {
         </Reveal>
 
         <Reveal animation="fadeUp" delay={200} threshold={0.2}>
-          <div className="hidden md:block relative rounded-2xl border border-slate-700/60 bg-black overflow-hidden shadow-[0_0_12px_rgba(0,0,0,0.35)] hover:shadow-[0_0_20px_rgba(0,0,0,0.45)] hover:border-[rgba(0,255,227,0.4)] dark:shadow-[0_0_12px_rgba(0,255,227,0.08)] dark:hover:shadow-[0_0_20px_rgba(0,255,227,0.15)] dark:hover:border-[rgba(0,255,227,0.4)] transition-all duration-300">
+          <div className="tech-desktop-only relative rounded-2xl border border-slate-700/60 bg-black overflow-hidden shadow-[0_0_12px_rgba(0,0,0,0.35)] hover:shadow-[0_0_20px_rgba(0,0,0,0.45)] hover:border-[rgba(0,255,227,0.4)] dark:shadow-[0_0_12px_rgba(0,255,227,0.08)] dark:hover:shadow-[0_0_20px_rgba(0,255,227,0.15)] dark:hover:border-[rgba(0,255,227,0.4)] transition-all duration-300">
             <div ref={constellationRef} className="relative">
               <TechConstellation
                 externalSelectionRequest={externalSelectionRequest}
@@ -178,7 +178,7 @@ export function TechSection({ locale }: TechSectionProps) {
         </Reveal>
 
         <Reveal animation="fadeUp" delay={200} threshold={0.2}>
-          <div className="md:hidden">
+          <div className="tech-mobile-only">
             <TechMobile />
           </div>
         </Reveal>

@@ -532,6 +532,11 @@ export function TechConstellation({
       ref={containerRef}
       className="relative w-full h-[500px] md:h-[600px] overflow-hidden rounded-2xl bg-black"
     >
+      <div
+        className="pointer-events-none absolute top-0 left-0 right-0 h-16 bg-gradient-to-b from-black/75 to-transparent"
+        aria-hidden="true"
+      />
+
       <canvas
         ref={canvasRef}
         width={dimensions.width}
@@ -544,8 +549,8 @@ export function TechConstellation({
         aria-label="Interactive 3D technology skills visualization"
       />
 
-      <div className="absolute bottom-4 left-4 right-4">
-        <div className="flex flex-wrap gap-2 md:gap-3 justify-center px-2 py-2">
+      <div className="absolute bottom-4 left-4 right-4 max-[900px]:bottom-2 max-[900px]:left-2 max-[900px]:right-2">
+        <div className="flex flex-wrap gap-2 justify-center px-2 py-2 max-[900px]:gap-1.5 max-[900px]:px-1 max-[900px]:py-1">
           {Object.entries(CATEGORY_COLORS).map(([category, color]) => {
             const isActive = activeCategories.has(category);
             const isAnyActive = activeCategories.size > 0;
@@ -561,11 +566,12 @@ export function TechConstellation({
                 className={`
                   inline-flex items-center gap-1.5 px-2 py-1 rounded-lg transition-all duration-300 cursor-pointer
                   active:scale-95 active:duration-100
+                  max-[900px]:gap-1 max-[900px]:px-1.5 max-[900px]:py-0.5 max-[900px]:rounded-md
                   ${shouldHighlight ? "opacity-100" : "opacity-30 hover:opacity-60"}
                 `}
               >
                 <div
-                  className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                  className={`w-3 h-3 rounded-full transition-all duration-300 max-[900px]:w-2.5 max-[900px]:h-2.5 ${
                     shouldHighlight ? "scale-110 shadow-lg" : "scale-100"
                   }`}
                   style={{
@@ -575,7 +581,7 @@ export function TechConstellation({
                   aria-hidden="true"
                 />
                 <span
-                  className={`text-[11px] md:text-xs capitalize whitespace-nowrap font-medium transition-colors duration-300 ${
+                  className={`text-[10px] sm:text-[11px] md:text-xs capitalize whitespace-nowrap font-medium transition-colors duration-300 ${
                     shouldHighlight ? "text-white" : "text-white/50"
                   }`}
                 >
@@ -588,10 +594,10 @@ export function TechConstellation({
       </div>
 
       <div
-        className="absolute top-4 left-0 right-0 text-center text-xs text-slate-400 font-mono hidden md:block"
+        className="pointer-events-none absolute top-3 left-0 right-0 px-3 text-center text-[10px] sm:text-[11px] md:text-xs leading-relaxed text-slate-400 font-mono"
         aria-hidden="true"
       >
-        <div>{instructions}</div>
+        {instructions}
       </div>
     </div>
   );

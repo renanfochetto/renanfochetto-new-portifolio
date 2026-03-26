@@ -32,7 +32,7 @@ export const METADATA = {
   es: {
     title: "Renan Fochetto | Desarrollador Front-End",
     description:
-      "Desarrollador Front-End especializado en crear experiencias digitales intuitivas y atractivas con código limpo, confiable y eficiente.",
+      "Desarrollador Front-End especializado en crear experiencias digitales intuitivas y envolventes con código limpio, confiable y eficiente.",
     keywords: [
       "front-end",
       "desarrollador",
@@ -165,8 +165,8 @@ export const HERO_CONTENT = {
     name: "Renan Fochetto",
     title: "Desenvolvedor Front-End",
     description:
-      "Eu projeto, construo e melhoro interfaces de usuário para aplicações web e mobile, com foco em",
-    keywords: ["performance", "acessibilidade", "design"],
+      "Crio interfaces para aplicações web e mobile, sempre focando em",
+    keywords: ["desempenho", "acessibilidade", "usabilidade"],
   },
   en: {
     greeting: "Hi, I'm",
@@ -181,20 +181,20 @@ export const HERO_CONTENT = {
     name: "Renan Fochetto",
     title: "Desarrollador Front-End",
     description:
-      "Diseño, construyo y mejoro interfaces de usuario para aplicaciones web y móviles, enfocándome en",
-    keywords: ["rendimiento", "accesibilidad", "diseño"],
+      "Creo interfaces para aplicaciones web y móviles, siempre enfocándome en",
+    keywords: ["rendimiento", "accesibilidad", "usabilidad"],
   },
 } as const;
 
 export const TECH_CONTENT = {
   pt: {
     tag: "// Tecnologia",
-    title: "A tecnologia",
-    titleHighlight: "por trás do trabalho",
+    title: "As ferramentas",
+    titleHighlight: "que uso no dia a dia",
     subtitle:
-      "Um conjunto selecionado de linguagens, frameworks e ferramentas que uso para construir aplicações performáticas, acessíveis e bem projetadas.",
+      "Linguagens, frameworks e ferramentas que utilizo para criar aplicações rápidas, acessíveis e escaláveis.",
     constellationInstructions:
-      "Passe o mouse para revelar • Clique nas tecnologias para destacar • Clique nas categorias para filtrar",
+      "Passe o cursor para revelar • Clique para destacar • Clique nas categorias para filtrar",
   },
   en: {
     tag: "// Technology",
@@ -207,12 +207,12 @@ export const TECH_CONTENT = {
   },
   es: {
     tag: "// Tecnología",
-    title: "La tecnología",
-    titleHighlight: "detrás del trabajo",
+    title: "Las herramientas",
+    titleHighlight: "que uso cada día",
     subtitle:
-      "Un conjunto seleccionado de lenguajes, frameworks y herramientas que uso para construir aplicaciones eficientes, accesibles y bien diseñadas.",
+      "Lenguajes, frameworks y herramientas que utilizo para crear aplicaciones rápidas, accesibles y escalables.",
     constellationInstructions:
-      "Pasa el cursor para revelar • Haz clic en las tecnologías para destacar • Haz clic en las categorías para filtrar",
+      "Pasa el cursor para revelar • Haz clic para destacar • Haz clic en categorías para filtrar",
   },
 } as const;
 
@@ -220,9 +220,9 @@ export const PROJECTS_CONTENT = {
   pt: {
     tag: "// Projetos",
     title: "Da ideia",
-    titleHighlight: "à produção",
+    titleHighlight: "à execução",
     subtitle:
-      "Trabalhos que entreguei, combinando performance, acessibilidade e design.",
+      "Projetos entregues com foco em desempenho, acessibilidade e design de qualidade.",
     featured: "Destaque",
   },
   en: {
@@ -236,9 +236,9 @@ export const PROJECTS_CONTENT = {
   es: {
     tag: "// Proyectos",
     title: "De la idea",
-    titleHighlight: "a la producción",
+    titleHighlight: "a la ejecución",
     subtitle:
-      "Trabajos que he entregado, combinando rendimiento, accesibilidad y diseño.",
+      "Proyectos entregados con enfoque en rendimiento, accesibilidad y diseño de calidad.",
     featured: "Destacado",
   },
 } as const;
@@ -253,15 +253,15 @@ export const CONTACT_CONTENT = {
     email: {
       label: "Email",
       address: "self@renanfochetto.dev",
-      subtext: "Me mande uma mensagem quando quiser",
+      subtext: "Me escreva quando quiser",
     },
     status: {
       label: "Status",
       text: "Aberto a novos projetos",
-      subtext: "Freelance & oportunidades full-time",
+      subtext: "Freelance e vagas full-time",
     },
     social: {
-      text: "Me encontre nas redes sociais",
+      text: "Me acompanhe nas redes",
     },
   },
   en: {
@@ -298,10 +298,10 @@ export const CONTACT_CONTENT = {
     status: {
       label: "Estado",
       text: "Abierto a nuevos proyectos",
-      subtext: "Freelance & oportunidades full-time",
+      subtext: "Freelance y puestos full-time",
     },
     social: {
-      text: "Encuéntrame en redes sociales",
+      text: "Sígueme en redes sociales",
     },
   },
 } as const;
@@ -315,7 +315,7 @@ export const PROJECT_DESCRIPTIONS = {
     aluroni:
       "Desafio de performance transformado em showcase de otimização. Cada interação—de busca a filtro—demonstra as melhores práticas do React: memoização, lazy loading e otimização de renderização trabalhando em harmonia.",
     organo:
-      "O que começou como uma ferramenta de visualização de equipes se tornou uma masterclass em design de componentes React. Arquitetura limpa onde cada componente é reutilizável, cada transição de estado é previsível.",
+      "O que começou como uma ferramenta de visualização de equipes virou uma aula de design de componentes React. Arquitetura limpa onde cada componente é reutilizável e cada mudança de estado é previsível.",
   },
   en: {
     caiofochetto:
@@ -335,7 +335,7 @@ export const PROJECT_DESCRIPTIONS = {
     aluroni:
       "Desafío de rendimiento convertido en showcase de optimización. Cada interacción—desde búsqueda hasta filtro—demuestra las mejores prácticas de React: memoización, lazy loading y optimización de renderizado trabajando en armonía.",
     organo:
-      "Lo que comenzó como una herramienta de visualización de equipos se convirtió en una masterclass en diseño de componentes React. Arquitectura limpa donde cada componente es reutilizable, cada transición de estado es predecible.",
+      "Lo que comenzó como una herramienta de visualización de equipos se convirtió en una clase magistral de diseño de componentes React. Arquitectura limpia donde cada componente es reutilizable y cada transición de estado es predecible.",
   },
 } as const;
 
@@ -375,6 +375,24 @@ export const TECH_CATEGORIES = {
   },
 } as const;
 
+export const TECH_LEVELS_LABELS = {
+  pt: {
+    working: "Conhecimento Prático",
+    solid: "Experiência Sólida",
+    fluent: "Domínio Avançado",
+  },
+  en: {
+    working: "Working Knowledge",
+    solid: "Solid Experience",
+    fluent: "Fluent",
+  },
+  es: {
+    working: "Conocimiento Práctico",
+    solid: "Experiencia Sólida",
+    fluent: "Dominio Avanzado",
+  },
+} as const;
+
 export const getLocaleContent = (locale: Locale = "en") => ({
   metadata: METADATA[locale],
   ui: UI_LABELS[locale],
@@ -386,5 +404,6 @@ export const getLocaleContent = (locale: Locale = "en") => ({
   contact: CONTACT_CONTENT[locale],
   projectDescriptions: PROJECT_DESCRIPTIONS[locale],
   techCategories: TECH_CATEGORIES[locale],
+  techLevels: TECH_LEVELS_LABELS[locale],
   a11y: A11Y_LABELS[locale],
 });
