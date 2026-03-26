@@ -19,7 +19,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 type Props = {
   children: React.ReactNode;
-  params: Promise<{ locale: Locale }>;
+  params: Promise<{ locale: string }>;  // ✅ Mudado para string
 };
 
 export async function generateStaticParams() {
@@ -27,7 +27,13 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params;
+  const { locale: rawLocale } = await params;
+
+  // ✅ Validação manual do locale
+  const locale: Locale = (rawLocale === 'pt' || rawLocale === 'en' || rawLocale === 'es')
+    ? rawLocale
+    : 'en';
+
   const content = getLocaleContent(locale);
 
   return {
@@ -77,7 +83,12 @@ export const viewport: Viewport = {
 };
 
 export default async function LocaleLayout({ children, params }: Props) {
-  const { locale } = await params;
+  const { locale: rawLocale } = await params;
+
+  // ✅ Validação manual do locale
+  const locale: Locale = (rawLocale === 'pt' || rawLocale === 'en' || rawLocale === 'es')
+    ? rawLocale
+    : 'en';
 
   return (
     <html lang={locale} suppressHydrationWarning>
