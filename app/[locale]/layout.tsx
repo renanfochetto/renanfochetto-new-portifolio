@@ -1,25 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { notFound } from "next/navigation";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { DynamicFaviconProvider } from "@/components/providers/dynamic-favicon-provider";
 import { SkipLink } from "@/components/ui/skip-link";
 import { i18n, type Locale } from "@/config/i18n-config";
 import { getLocaleContent } from "@/lib/i18n";
-import "../globals.css";
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-sans",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-});
 
 type Props = {
   children: React.ReactNode;
-  params: Promise<{ locale: string }>;  // ✅ Mudado para string
+  params: Promise<{ locale: string }>;
 };
 
 export async function generateStaticParams() {
@@ -29,11 +18,12 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale: rawLocale } = await params;
 
-  // ✅ Validação manual do locale
-  const locale: Locale = (rawLocale === 'pt' || rawLocale === 'en' || rawLocale === 'es')
-    ? rawLocale
-    : 'en';
+  // ✅ VALIDAÇÃO: Se locale não é válido, retorna 404
+  if (rawLocale !== "en" && rawLocale !== "pt" && rawLocale !== "es") {
+    notFound();
+  }
 
+  const locale = rawLocale as Locale;
   const content = getLocaleContent(locale);
 
   return {
@@ -85,22 +75,17 @@ export const viewport: Viewport = {
 export default async function LocaleLayout({ children, params }: Props) {
   const { locale: rawLocale } = await params;
 
-  // ✅ Validação manual do locale
-  const locale: Locale = (rawLocale === 'pt' || rawLocale === 'en' || rawLocale === 'es')
-    ? rawLocale
-    : 'en';
+  // ✅ VALIDAÇÃO: Se locale não é válido, retorna 404
+  if (rawLocale !== "en" && rawLocale !== "pt" && rawLocale !== "es") {
+    notFound();
+  }
 
   return (
-    <html lang={locale} suppressHydrationWarning>
-    <body
-      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} font-sans antialiased bg-background`}
-      suppressHydrationWarning
-    >
-    <SkipLink />
-    <ThemeProvider defaultTheme="dark" storageKey="rf-theme">
-      <DynamicFaviconProvider>{children}</DynamicFaviconProvider>
-    </ThemeProvider>
-    </body>
-    </html>
+    <>
+      <SkipLink />
+      <ThemeProvider defaultTheme="dark" storageKey="rf-theme">
+        <DynamicFaviconProvider>{children}</DynamicFaviconProvider>
+      </ThemeProvider>
+    </>
   );
 }

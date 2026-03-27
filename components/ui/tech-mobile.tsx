@@ -57,9 +57,9 @@ export function TechMobile() {
                   setActiveCategories((prev) => [...prev, category]);
                 }
               }}
-              className={`group relative px-4 py-2 rounded-xl border transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/40 ${
+              className={`group relative px-4 py-2 rounded-xl border transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 ${
                 isActive
-                  ? "border-red-500 dark:border-[#00FFE3] bg-card shadow-md"
+                  ? "border-primary bg-card shadow-md"
                   : "border-border/50 bg-card/50 hover:border-border/80 hover:bg-card hover:shadow-sm"
               }`}
             >
@@ -113,7 +113,7 @@ export function TechMobile() {
                 className="h-12 w-12 opacity-90 transition-transform hover:scale-110 dark:invert"
               />
 
-              <span className="text-xs text-center leading-tight font-medium text-slate-800 dark:text-slate-300">
+              <span className="text-xs text-center leading-tight font-medium text-foreground/70">
                 {tech.name}
               </span>
             </div>

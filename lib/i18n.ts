@@ -1,5 +1,9 @@
 export type Locale = "pt" | "en" | "es";
 
+// ============================================
+// METADATA - SEO & Social
+// ============================================
+
 export const METADATA = {
   pt: {
     title: "Renan Fochetto | Desenvolvedor Front-End",
@@ -32,7 +36,7 @@ export const METADATA = {
   es: {
     title: "Renan Fochetto | Desarrollador Front-End",
     description:
-      "Desarrollador Front-End especializado en crear experiencias digitales intuitivas y envolventes con código limpio, confiable y eficiente.",
+      "Desarrollador Front-End especializado en crear experiencias digitais intuitivas y envolventes con código limpio, confiable y eficiente.",
     keywords: [
       "front-end",
       "desarrollador",
@@ -44,6 +48,92 @@ export const METADATA = {
     author: "Renan Fochetto",
   },
 } as const;
+
+// ============================================
+// ERROR PAGES (NEW!)
+// ============================================
+
+export const ERROR_CONTENT = {
+  pt: {
+    notFound: {
+      code: "404: ROTA_NÃO_ENCONTRADA",
+      title: "Perdido no vazio",
+      subtitle: "Esta página não existe em nossa constelação",
+      description: "O caminho que você está tentando acessar se perdeu em território inexplorado. Vamos colocá-lo de volta no curso.",
+      back: "Voltar ao Início",
+      explore: "Explorar Portfólio",
+    },
+    error: {
+      code: "ERRO: EXCEÇÃO_INESPERADA",
+      title: "Algo deu errado",
+      subtitle: "Encontramos um erro inesperado",
+      description: "Algo não funcionou como esperado. Por favor, tente novamente ou volte para a página inicial.",
+      action: "Tentar novamente",
+      actionHome: "Voltar ao Início",
+    },
+    globalError: {
+      code: "ERRO_CRÍTICO: SISTEMA_INSTÁVEL",
+      title: "Ops! Algo deu muito errado",
+      subtitle: "Encontramos um problema crítico",
+      description: "Nosso sistema encontrou um erro crítico. Nossa equipe foi notificada automaticamente.",
+      action: "Recarregar página",
+    },
+  },
+  en: {
+    notFound: {
+      code: "404: ROUTE_NOT_FOUND",
+      title: "Lost in the void",
+      subtitle: "This page doesn't exist in our constellation",
+      description: "The path you're trying to access has drifted into uncharted territory. Let's get you back on course.",
+      back: "Return Home",
+      explore: "Explore Portfolio",
+    },
+    error: {
+      code: "ERROR: UNEXPECTED_EXCEPTION",
+      title: "Something went wrong",
+      subtitle: "We encountered an unexpected error",
+      description: "Something didn't work as expected. Please try again or return to the home page.",
+      action: "Try again",
+      actionHome: "Return Home",
+    },
+    globalError: {
+      code: "CRITICAL_ERROR: SYSTEM_UNSTABLE",
+      title: "Oops! Something went very wrong",
+      subtitle: "We encountered a critical issue",
+      description: "Our system encountered a critical error. Our team has been automatically notified.",
+      action: "Reload page",
+    },
+  },
+  es: {
+    notFound: {
+      code: "404: RUTA_NO_ENCONTRADA",
+      title: "Perdido en el vacío",
+      subtitle: "Esta página no existe en nuestra constelación",
+      description: "El camino que intenta acceder se ha extraviado en territorio inexplorado. Volvamos a ponerlo en camino.",
+      back: "Volver al Inicio",
+      explore: "Explorar Portafolio",
+    },
+    error: {
+      code: "ERROR: EXCEPCIÓN_INESPERADA",
+      title: "Algo salió mal",
+      subtitle: "Encontramos un error inesperado",
+      description: "Algo no funcionó como se esperaba. Por favor, intenta de nuevo o vuelve a la página principal.",
+      action: "Intentar de nuevo",
+      actionHome: "Volver al Inicio",
+    },
+    globalError: {
+      code: "ERROR_CRÍTICO: SISTEMA_INESTABLE",
+      title: "¡Ups! Algo salió muy mal",
+      subtitle: "Encontramos un problema crítico",
+      description: "Nuestro sistema encontró un error crítico. Nuestro equipo fue notificado automáticamente.",
+      action: "Recargar página",
+    },
+  },
+} as const;
+
+// ============================================
+// ACCESSIBILITY LABELS
+// ============================================
 
 export const A11Y_LABELS = {
   pt: {
@@ -87,6 +177,10 @@ export const A11Y_LABELS = {
   },
 } as const;
 
+// ============================================
+// UI LABELS
+// ============================================
+
 export const UI_LABELS = {
   pt: {
     getInTouch: "Entre em contato",
@@ -126,6 +220,10 @@ export const UI_LABELS = {
   },
 } as const;
 
+// ============================================
+// NAVIGATION
+// ============================================
+
 export const NAV_LABELS = {
   pt: {
     tech: "Tecnologia",
@@ -144,6 +242,10 @@ export const NAV_LABELS = {
   },
 } as const;
 
+// ============================================
+// SOCIAL MEDIA
+// ============================================
+
 export const SOCIAL_LABELS = {
   pt: {
     github: "GitHub",
@@ -158,6 +260,10 @@ export const SOCIAL_LABELS = {
     linkedin: "LinkedIn",
   },
 } as const;
+
+// ============================================
+// HERO SECTION
+// ============================================
 
 export const HERO_CONTENT = {
   pt: {
@@ -185,6 +291,10 @@ export const HERO_CONTENT = {
     keywords: ["rendimiento", "accesibilidad", "usabilidad"],
   },
 } as const;
+
+// ============================================
+// TECH SECTION
+// ============================================
 
 export const TECH_CONTENT = {
   pt: {
@@ -216,6 +326,10 @@ export const TECH_CONTENT = {
   },
 } as const;
 
+// ============================================
+// PROJECTS SECTION
+// ============================================
+
 export const PROJECTS_CONTENT = {
   pt: {
     tag: "// Projetos",
@@ -242,6 +356,10 @@ export const PROJECTS_CONTENT = {
     featured: "Destacado",
   },
 } as const;
+
+// ============================================
+// CONTACT SECTION
+// ============================================
 
 export const CONTACT_CONTENT = {
   pt: {
@@ -306,6 +424,10 @@ export const CONTACT_CONTENT = {
   },
 } as const;
 
+// ============================================
+// PROJECT DESCRIPTIONS
+// ============================================
+
 export const PROJECT_DESCRIPTIONS = {
   pt: {
     caiofochetto:
@@ -338,6 +460,10 @@ export const PROJECT_DESCRIPTIONS = {
       "Lo que comenzó como una herramienta de visualización de equipos se convirtió en una clase magistral de diseño de componentes React. Arquitectura limpia donde cada componente es reutilizable y cada transición de estado es predecible.",
   },
 } as const;
+
+// ============================================
+// TECH CATEGORIES
+// ============================================
 
 export const TECH_CATEGORIES = {
   pt: {
@@ -375,6 +501,10 @@ export const TECH_CATEGORIES = {
   },
 } as const;
 
+// ============================================
+// TECH LEVELS
+// ============================================
+
 export const TECH_LEVELS_LABELS = {
   pt: {
     working: "Conhecimento Prático",
@@ -393,8 +523,13 @@ export const TECH_LEVELS_LABELS = {
   },
 } as const;
 
+// ============================================
+// MAIN GETTER FUNCTION
+// ============================================
+
 export const getLocaleContent = (locale: Locale = "en") => ({
   metadata: METADATA[locale],
+  errors: ERROR_CONTENT[locale],  // ✅ NOVO!
   ui: UI_LABELS[locale],
   nav: NAV_LABELS[locale],
   social: SOCIAL_LABELS[locale],
