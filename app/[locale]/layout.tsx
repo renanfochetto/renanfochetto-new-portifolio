@@ -140,20 +140,44 @@ export default async function LocaleLayout({ children, params }: Props) {
   const locale = rawLocale as Locale;
   const content = getLocaleContent(locale);
 
-  // JSON-LD Structured Data
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: "Renan Fochetto",
-    url: SITE_URL,
-    jobTitle: content.hero.title,
-    description: content.hero.description,
-    sameAs: [
-      "https://github.com/renanfochetto",
-      "https://linkedin.com/in/renanfochetto",
-    ],
-    knowsAbout: content.hero.keywords,
-  };
+  // JSON-LD Structured Data - Person + WebSite
+  const jsonLd = [
+    // Person Schema
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: "Renan Fochetto",
+      url: SITE_URL,
+      jobTitle: content.hero.title,
+      description: content.hero.description,
+      sameAs: [
+        "https://github.com/renanfochetto",
+        "https://linkedin.com/in/renanfochetto",
+      ],
+      knowsAbout: content.hero.keywords,
+    },
+    // WebSite Schema
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: SITE_NAME,
+      description: content.metadata.description,
+      inLanguage: locale === "pt" ? "pt-BR" : locale === "es" ? "es-ES" : "en-US",
+      author: {
+        "@id": `${SITE_URL}/#person`,
+      },
+      potentialAction: {
+        "@type": "ReadAction",
+        target: {
+          "@type": "EntryPoint",
+          urlTemplate: SITE_URL,
+        },
+      },
+    },
+  ];
 
   return (
     <>

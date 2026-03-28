@@ -1,0 +1,8 @@
+# Security Contact Information
+Contact: mailto:self@renanfochetto.dev
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: pt, en, es
+Canonical: https://renanfochetto.dev/.well-known/security.txt
+
+# No bug bounty program - portfolio site
+# Please report security issues responsibly
