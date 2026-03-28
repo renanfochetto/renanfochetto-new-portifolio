@@ -111,10 +111,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [ogImage],
     },
 
-    // NOTA: Adicionar depois do deploy via Google Search Console
-    // verification: {
-    //   google: "seu-codigo-aqui",
-    // },
+    verification: {
+      google: "yp4suCzJXOQyzEXW9WSQgguxE6CQW4Qimvr2DrlJIJo",
+    },
 
     category: "technology",
   };
