@@ -12,6 +12,7 @@ type HeroSectionProps = {
 
 export function HeroSection({ locale }: HeroSectionProps) {
   const [mounted, setMounted] = useState(false);
+  const [gridOpacity, setGridOpacity] = useState(1);
   const content = getLocaleContent(locale);
   const { hero, ui, a11y } = content;
 
@@ -20,21 +21,52 @@ export function HeroSection({ locale }: HeroSectionProps) {
     return () => clearTimeout(timer);
   }, []);
 
+  useEffect(() => {
+    const handleScroll = () => {
+      const fadeRange = window.innerHeight * 0.65;
+      const progress = Math.min(window.scrollY / fadeRange, 1);
+      setGridOpacity(1 - progress);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
     <section
       id="hero"
-      className="relative min-h-[85vh] md:min-h-screen flex flex-col justify-center px-8 md:px-12 lg:px-24 py-16 md:py-0 overflow-hidden"
+      className="relative isolate min-h-[85vh] md:min-h-screen flex flex-col justify-center px-8 md:px-12 lg:px-24 py-16 md:py-0 overflow-hidden"
     >
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <div
-          className="absolute inset-0 opacity-[0.03]"
+          className="absolute inset-0 dark:hidden"
           style={{
             backgroundImage: `
-              linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
-              linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)
+              linear-gradient(rgba(15, 23, 42, 0.09) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(15, 23, 42, 0.09) 1px, transparent 1px)
             `,
-            backgroundSize: "60px 60px",
+            backgroundSize: "36px 36px",
+            opacity: 0.32 * gridOpacity,
+            transition: "opacity 120ms linear",
           }}
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 hidden dark:block"
+          style={{
+            backgroundImage: `
+              linear-gradient(rgba(0, 255, 227, 0.1) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(0, 255, 227, 0.1) 1px, transparent 1px)
+            `,
+            backgroundSize: "36px 36px",
+            opacity: 0.24 * gridOpacity,
+            transition: "opacity 120ms linear",
+          }}
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background"
           aria-hidden="true"
         />
         <div
