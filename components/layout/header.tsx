@@ -108,14 +108,8 @@ export function Header({ locale }: HeaderProps) {
       }
     };
 
-
-    if (typeof media.addEventListener === "function") {
-      media.addEventListener("change", handleDesktopWidth);
-      return () => media.removeEventListener("change", handleDesktopWidth);
-    }
-
-    media.addListener(handleDesktopWidth);
-    return () => media.removeListener(handleDesktopWidth);
+    media.addEventListener("change", handleDesktopWidth);
+    return () => media.removeEventListener("change", handleDesktopWidth);
   }, []);
 
   return (

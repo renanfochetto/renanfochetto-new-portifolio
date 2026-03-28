@@ -1,4 +1,4 @@
-import { getLocaleContent, type Locale } from "../lib/i18n";
+import { getLocaleContent, type Locale } from "@/lib/i18n";
 
 export interface Project {
   id: string;
