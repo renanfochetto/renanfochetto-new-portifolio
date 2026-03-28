@@ -23,7 +23,7 @@ export function HeroSection({ locale }: HeroSectionProps) {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col justify-center px-6 md:px-12 lg:px-24 overflow-hidden"
+      className="relative min-h-[85vh] md:min-h-screen flex flex-col justify-center px-8 md:px-12 lg:px-24 py-16 md:py-0 overflow-hidden"
     >
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div
@@ -49,7 +49,7 @@ export function HeroSection({ locale }: HeroSectionProps) {
 
       <div className="relative z-10 w-full max-w-6xl mx-auto">
         <h1
-          className={`text-[3.5rem] md:text-[4rem] lg:text-[4.5rem] font-bold tracking-tight leading-[1.1] mb-6 transition-opacity duration-300 ${
+          className={`text-[2.5rem] sm:text-[3rem] md:text-[4rem] lg:text-[4.5rem] font-bold tracking-tight leading-[1.15] md:leading-[1.1] mb-4 md:mb-6 transition-opacity duration-300 ${
             mounted ? "opacity-100" : "opacity-0"
           }`}
         >
@@ -61,7 +61,7 @@ export function HeroSection({ locale }: HeroSectionProps) {
         </h1>
 
         <p
-          className={`text-[1rem] md:text-[1.2rem] lg:text-[1.4rem] text-primary font-semibold mb-8 transition-opacity duration-300 ${
+          className={`text-base sm:text-lg md:text-xl lg:text-[1.4rem] text-primary font-semibold mb-6 md:mb-8 transition-opacity duration-300 ${
             mounted ? "opacity-100" : "opacity-0"
           }`}
           style={{ transitionDelay: mounted ? "100ms" : "0ms" }}
@@ -70,7 +70,7 @@ export function HeroSection({ locale }: HeroSectionProps) {
         </p>
 
         <p
-          className={`text-lg md:text-xl lg:text-[1.5rem] text-muted-foreground max-w-4xl leading-relaxed mb-10 transition-opacity duration-300 ${
+          className={`text-base sm:text-lg md:text-xl lg:text-[1.5rem] text-muted-foreground max-w-4xl leading-relaxed mb-8 md:mb-10 transition-opacity duration-300 ${
             mounted ? "opacity-100" : "opacity-0"
           }`}
           style={{ transitionDelay: mounted ? "200ms" : "0ms" }}
@@ -89,7 +89,7 @@ export function HeroSection({ locale }: HeroSectionProps) {
         </p>
 
         <div
-          className={`flex flex-wrap items-center gap-6 transition-opacity duration-300 ${
+          className={`flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-4 sm:gap-6 transition-opacity duration-300 ${
             mounted ? "opacity-100" : "opacity-0"
           }`}
           style={{ transitionDelay: mounted ? "300ms" : "0ms" }}
@@ -99,13 +99,16 @@ export function HeroSection({ locale }: HeroSectionProps) {
             className="group inline-flex items-center gap-2.5 text-muted-foreground hover:text-foreground transition-all duration-200 relative active:scale-95 active:duration-100"
           >
             <Mail className="w-5 h-5" aria-hidden="true" />
-            <span className="text-base font-mono relative">
+            <span className="text-sm sm:text-base font-mono relative">
               {CONTACT_EMAIL}
               <span className="absolute -bottom-1 left-0 w-0 h-px bg-primary group-hover:w-full transition-all duration-300" />
             </span>
           </a>
 
-          <div className="h-px w-8 bg-border hidden md:block" aria-hidden="true" />
+          <div
+            className="h-px w-8 bg-border hidden sm:block"
+            aria-hidden="true"
+          />
 
           <SocialLinks variant="default" />
         </div>
@@ -113,7 +116,7 @@ export function HeroSection({ locale }: HeroSectionProps) {
 
       <a
         href="#tech"
-        className={`group inline-block absolute bottom-8 left-1/2 -translate-x-1/2 z-10 active:scale-95 transition-all duration-300 ${
+        className={`group inline-block absolute bottom-6 md:bottom-8 left-1/2 -translate-x-1/2 z-10 active:scale-95 transition-all duration-300 ${
           mounted ? "opacity-100" : "opacity-0"
         }`}
         style={{ transitionDelay: mounted ? "400ms" : "0ms" }}

@@ -5,6 +5,7 @@ import { DynamicFaviconProvider } from "@/components/providers/dynamic-favicon-p
 import { SkipLink } from "@/components/ui/skip-link";
 import { i18n, type Locale } from "@/config/i18n-config";
 import { getLocaleContent } from "@/lib/i18n";
+import React from "react";
 
 type Props = {
   children: React.ReactNode;

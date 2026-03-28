@@ -64,21 +64,21 @@ export default function GlobalError({ error, reset }: Props) {
     >
     {/* Animated Background Elements */}
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      {/* Large blur gradient - usando cor de erro crítico */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-red-500/5 rounded-full blur-[150px] animate-pulse" />
+      {/* Large blur gradient */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[150px] animate-pulse" />
 
       {/* Floating code particles */}
-      <div className="absolute top-1/4 left-1/4 text-red-500/10 font-mono text-sm animate-float">
+      <div className="absolute top-1/4 left-1/4 text-primary/10 font-mono text-sm animate-float">
         {"<critical>"}
       </div>
       <div
-        className="absolute bottom-1/4 right-1/4 text-red-500/10 font-mono text-sm animate-float"
+        className="absolute bottom-1/4 right-1/4 text-primary/10 font-mono text-sm animate-float"
         style={{ animationDelay: "1s" }}
       >
         {"system.crash"}
       </div>
       <div
-        className="absolute top-1/3 right-1/3 text-red-500/10 font-mono text-xs animate-float"
+        className="absolute top-1/3 right-1/3 text-primary/10 font-mono text-xs animate-float"
         style={{ animationDelay: "2s" }}
       >
         {"fatal"}
@@ -108,7 +108,7 @@ export default function GlobalError({ error, reset }: Props) {
           width="100%"
           height="100%"
           fill="url(#grid-global-error)"
-          className="text-red-500"
+          className="text-primary"
         />
       </svg>
     </div>
@@ -141,14 +141,14 @@ export default function GlobalError({ error, reset }: Props) {
         style={{ animationDelay: "0.2s" }}
       >
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <div className="h-px w-24 bg-gradient-to-r from-transparent via-red-500 to-transparent" />
+          <div className="h-px w-24 bg-gradient-to-r from-transparent via-primary to-transparent" />
         </div>
         <div className="relative">
-          <div className="absolute inset-0 blur-3xl bg-red-500/20 rounded-full" />
-          <XCircle className="w-24 h-24 text-red-500 relative mx-auto" strokeWidth={1.5} />
+          <div className="absolute inset-0 blur-3xl bg-primary/20 rounded-full" />
+          <XCircle className="w-24 h-24 text-primary relative mx-auto" strokeWidth={1.5} />
         </div>
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <div className="h-px w-24 bg-gradient-to-r from-transparent via-red-500 to-transparent mt-32" />
+          <div className="h-px w-24 bg-gradient-to-r from-transparent via-primary to-transparent mt-32" />
         </div>
       </div>
 
@@ -162,7 +162,7 @@ export default function GlobalError({ error, reset }: Props) {
 
       {/* Subtitle */}
       <p
-        className="text-lg text-red-500/80 mb-6 font-mono opacity-0 animate-fadeInUp"
+        className="text-lg text-primary/80 mb-6 font-mono opacity-0 animate-fadeInUp"
         style={{ animationDelay: "0.4s" }}
       >
         {content.subtitle}

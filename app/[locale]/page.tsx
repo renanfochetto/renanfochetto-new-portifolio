@@ -34,7 +34,7 @@ export default async function Portfolio({ params }: Props) {
         <ProjectsSection locale={locale} />
         <ContactSection locale={locale} />
       </main>
-      <Footer locale={locale} />
+      <Footer />
     </>
   );
 }

@@ -1,0 +1,2 @@
+- Verificar layout para iphone 15, Hero Section e Menu Hamburguer;
+- Verificar cores das telas de erro, pois alguns botões e componentes estão com a cor errada;

@@ -40,21 +40,21 @@ export default function LocaleError({ error, reset }: Props) {
     <div className="relative min-h-screen bg-background overflow-hidden flex items-center justify-center px-6 py-12">
       {/* Animated Background Elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {/* Large blur gradient - usando cor de erro */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-destructive/5 rounded-full blur-[150px] animate-pulse" />
+        {/* Large blur gradient */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[150px] animate-pulse" />
 
         {/* Floating code particles */}
-        <div className="absolute top-1/4 left-1/4 text-destructive/10 font-mono text-sm animate-float">
+        <div className="absolute top-1/4 left-1/4 text-primary/10 font-mono text-sm animate-float">
           {"<err>"}
         </div>
         <div
-          className="absolute bottom-1/4 right-1/4 text-destructive/10 font-mono text-sm animate-float"
+          className="absolute bottom-1/4 right-1/4 text-primary/10 font-mono text-sm animate-float"
           style={{ animationDelay: "1s" }}
         >
           {"try...catch"}
         </div>
         <div
-          className="absolute top-1/3 right-1/3 text-destructive/10 font-mono text-xs animate-float"
+          className="absolute top-1/3 right-1/3 text-primary/10 font-mono text-xs animate-float"
           style={{ animationDelay: "2s" }}
         >
           {"throw"}
@@ -84,7 +84,7 @@ export default function LocaleError({ error, reset }: Props) {
             width="100%"
             height="100%"
             fill="url(#grid-error)"
-            className="text-destructive"
+            className="text-primary"
           />
         </svg>
       </div>
@@ -117,13 +117,13 @@ export default function LocaleError({ error, reset }: Props) {
           style={{ animationDelay: "0.2s" }}
         >
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <div className="h-px w-24 bg-gradient-to-r from-transparent via-destructive to-transparent" />
+            <div className="h-px w-24 bg-gradient-to-r from-transparent via-primary to-transparent" />
           </div>
-          <h1 className="text-7xl md:text-8xl font-bold text-destructive font-mono mb-4 relative">
+          <h1 className="text-7xl md:text-8xl font-bold text-primary font-mono mb-4 relative">
             !
           </h1>
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <div className="h-px w-24 bg-gradient-to-r from-transparent via-destructive to-transparent mt-12" />
+            <div className="h-px w-24 bg-gradient-to-r from-transparent via-primary to-transparent mt-12" />
           </div>
         </div>
 
@@ -137,7 +137,7 @@ export default function LocaleError({ error, reset }: Props) {
 
         {/* Subtitle */}
         <p
-          className="text-lg text-destructive/80 mb-6 font-mono opacity-0 animate-fadeInUp"
+          className="text-lg text-primary/80 mb-6 font-mono opacity-0 animate-fadeInUp"
           style={{ animationDelay: "0.4s" }}
         >
           {content.subtitle}
