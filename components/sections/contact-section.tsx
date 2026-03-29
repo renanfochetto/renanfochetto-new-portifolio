@@ -51,7 +51,7 @@ export function ContactSection({ locale }: ContactSectionProps) {
               <p className="text-sm text-muted-foreground mb-1">
                 {contact.email.label}
               </p>
-              <p className="text-lg font-medium group-hover:text-primary transition-colors duration-300">
+              <p className="text-lg font-medium text-foreground group-hover:text-primary">
                 {contact.email.address}
               </p>
               <p className="text-sm text-muted-foreground mt-1">
@@ -72,7 +72,9 @@ export function ContactSection({ locale }: ContactSectionProps) {
               <p className="text-sm text-muted-foreground mb-1">
                 {contact.status.label}
               </p>
-              <p className="text-lg font-medium">{contact.status.text}</p>
+              <p className="text-lg font-medium text-foreground transition-none">
+                {contact.status.text}
+              </p>
               <p className="text-sm text-muted-foreground mt-1">
                 {contact.status.subtext}
               </p>

@@ -233,7 +233,7 @@ export function Header({ locale }: HeaderProps) {
                 : "opacity-0 -translate-y-3"
             }`}
           >
-            <div className="pt-2 pb-8 flex-1 flex flex-col">
+            <div className="pt-2 flex-1 flex flex-col justify-between">
               <div className="space-y-2 py-4">
                 {navItems.map((item) => (
                   <a
@@ -256,7 +256,7 @@ export function Header({ locale }: HeaderProps) {
                   setIsMobileMenuOpen(false);
                   track("cta_click", { location: "mobile_menu" });
                 }}
-                className="relative mx-auto mt-4 flex w-fit items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-base font-medium text-foreground shadow-[0_0_12px_rgba(0,0,0,0.15)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_20px_rgba(0,0,0,0.25)] dark:text-black dark:shadow-[0_0_12px_rgba(0,255,227,0.08)] dark:hover:shadow-[0_0_20px_rgba(0,255,227,0.25)] active:scale-95 active:duration-75"
+                className="relative mx-auto mt-8 mb-8 flex w-fit items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-base font-medium text-foreground shadow-[0_0_12px_rgba(0,0,0,0.15)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_20px_rgba(0,0,0,0.25)] dark:text-black dark:shadow-[0_0_12px_rgba(0,255,227,0.08)] dark:hover:shadow-[0_0_20px_rgba(0,255,227,0.25)] active:scale-95 active:duration-75"
               >
                 {ui.getInTouch}
               </a>

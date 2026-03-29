@@ -8,9 +8,16 @@ type EmailLinkProps = {
   children: ReactNode;
   className?: string;
   onClick?: () => void;
+  suppressHydrationWarning?: boolean;
 };
 
-export function EmailLink({email, children, className = "", onClick}: EmailLinkProps) {
+export function EmailLink({
+                            email,
+                            children,
+                            className = "",
+                            onClick,
+                            suppressHydrationWarning,
+                          }: EmailLinkProps) {
   const {track} = useUmami();
 
   const handleClick = () => {
@@ -23,6 +30,7 @@ export function EmailLink({email, children, className = "", onClick}: EmailLinkP
       href={`mailto:${email}`}
       onClick={handleClick}
       className={className}
+      suppressHydrationWarning={suppressHydrationWarning}
     >
       {children}
     </a>

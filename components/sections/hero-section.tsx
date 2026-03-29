@@ -37,7 +37,7 @@ export function HeroSection({locale}: HeroSectionProps) {
   return (
     <section
       id="hero"
-      className="relative isolate min-h-[85vh] md:min-h-screen flex flex-col justify-center px-8 md:px-12 lg:px-24 py-16 md:py-0 overflow-hidden"
+      className="relative isolate min-h-screen flex flex-col justify-center px-8 md:px-12 lg:px-24 py-16 md:py-0 overflow-hidden"
     >
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <div
