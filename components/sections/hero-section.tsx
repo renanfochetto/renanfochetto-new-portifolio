@@ -12,15 +12,9 @@ type HeroSectionProps = {
 };
 
 export function HeroSection({locale}: HeroSectionProps) {
-  const [mounted, setMounted] = useState(false);
   const [gridOpacity, setGridOpacity] = useState(1);
   const content = getLocaleContent(locale);
   const {hero, ui, a11y} = content;
-
-  useEffect(() => {
-    const timer = setTimeout(() => setMounted(true), 50);
-    return () => clearTimeout(timer);
-  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -82,10 +76,7 @@ export function HeroSection({locale}: HeroSectionProps) {
 
       <div className="relative z-10 w-full max-w-6xl mx-auto">
         <h1
-          className={`text-[2.5rem] sm:text-[3rem] md:text-[4rem] lg:text-[4.5rem] font-bold tracking-tight leading-[1.15] md:leading-[1.1] mb-4 md:mb-6 transition-opacity duration-300 ${
-            mounted ? "opacity-100" : "opacity-0"
-          }`}
-        >
+          className="text-[2.5rem] sm:text-[3rem] md:text-[4rem] lg:text-[4.5rem] font-bold tracking-tight leading-[1.15] md:leading-[1.1] mb-4 md:mb-6">
           <span className="text-muted-foreground">{hero.greeting}</span>
           <br/>
           <span
@@ -94,21 +85,12 @@ export function HeroSection({locale}: HeroSectionProps) {
           </span>
         </h1>
 
-        <p
-          className={`text-base sm:text-lg md:text-xl lg:text-[1.4rem] text-primary font-semibold mb-6 md:mb-8 transition-opacity duration-300 ${
-            mounted ? "opacity-100" : "opacity-0"
-          }`}
-          style={{transitionDelay: mounted ? "100ms" : "0ms"}}
-        >
+        <p className="text-base sm:text-lg md:text-xl lg:text-[1.4rem] text-primary font-semibold mb-6 md:mb-8">
           {hero.title}
         </p>
 
         <p
-          className={`text-base sm:text-lg md:text-xl lg:text-[1.5rem] text-muted-foreground max-w-4xl leading-relaxed mb-8 md:mb-10 transition-opacity duration-300 ${
-            mounted ? "opacity-100" : "opacity-0"
-          }`}
-          style={{transitionDelay: mounted ? "200ms" : "0ms"}}
-        >
+          className="text-base sm:text-lg md:text-xl lg:text-[1.5rem] text-muted-foreground max-w-4xl leading-relaxed mb-8 md:mb-10">
           {hero.description}{" "}
           {hero.keywords.map((keyword, index) => (
             <span key={keyword}>
@@ -123,12 +105,7 @@ export function HeroSection({locale}: HeroSectionProps) {
           .
         </p>
 
-        <div
-          className={`flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-4 sm:gap-6 transition-opacity duration-300 ${
-            mounted ? "opacity-100" : "opacity-0"
-          }`}
-          style={{transitionDelay: mounted ? "300ms" : "0ms"}}
-        >
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-4 sm:gap-6">
           <EmailLink
             email={CONTACT_EMAIL}
             className="group inline-flex items-center gap-2.5 text-muted-foreground hover:text-foreground transition-all duration-200 relative active:scale-95 active:duration-100"
@@ -138,7 +115,7 @@ export function HeroSection({locale}: HeroSectionProps) {
               {CONTACT_EMAIL}
               <span
                 className="absolute -bottom-1 left-0 w-0 h-px bg-primary group-hover:w-full transition-all duration-300"/>
-  </span>
+            </span>
           </EmailLink>
 
           <div
@@ -152,10 +129,7 @@ export function HeroSection({locale}: HeroSectionProps) {
 
       <a
         href="#tech"
-        className={`group inline-block absolute bottom-6 md:bottom-8 left-1/2 -translate-x-1/2 z-10 active:scale-95 transition-all duration-300 ${
-          mounted ? "opacity-100" : "opacity-0"
-        }`}
-        style={{transitionDelay: mounted ? "400ms" : "0ms"}}
+        className="group inline-block absolute bottom-6 md:bottom-8 left-1/2 -translate-x-1/2 z-10 active:scale-95 transition-all duration-300"
         aria-label={a11y.scrollToNextSection}
       >
         <div className="flex flex-col items-center gap-2">

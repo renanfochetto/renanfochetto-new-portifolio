@@ -7,7 +7,7 @@ import { BrandLogo } from "@/components/ui/brand-logo";
 import { LanguageSwitcher } from "@/components/ui/language-switcher";
 import { CONTACT_EMAIL } from "@/data/constants";
 import { getLocaleContent, type Locale } from "@/lib/i18n";
-import { useUmami } from "@/hooks/use-umami"; // ← ADICIONAR
+import { useUmami } from "@/hooks/use-umami";
 
 type HeaderProps = {
   locale: Locale;
@@ -18,7 +18,7 @@ export function Header({ locale }: HeaderProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const { resolvedTheme, setTheme } = useTheme();
-  const { track } = useUmami(); // ← ADICIONAR
+  const { track } = useUmami();
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const mobileDialogRef = useRef<HTMLDivElement | null>(null);
 
@@ -31,12 +31,11 @@ export function Header({ locale }: HeaderProps) {
   ] as const;
 
   useEffect(() => {
-    const timer = setTimeout(() => setMounted(true), 100);
+    setMounted(true);
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
 
     window.addEventListener("scroll", handleScroll);
     return () => {
-      clearTimeout(timer);
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
@@ -117,17 +116,11 @@ export function Header({ locale }: HeaderProps) {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 px-6 md:px-8 lg:px-12 xl:px-24 z-50 ${
+        className={`fixed top-0 left-0 right-0 px-6 md:px-8 lg:px-12 xl:px-24 z-50 transition-all duration-300 ${
           isScrolled
             ? "bg-background/80 backdrop-blur-xl border-b border-border shadow-md dark:shadow-[0_0_24px_rgba(0,255,227,0.18)]"
             : "bg-transparent"
         }`}
-        style={{
-          transform: mounted ? "translateY(0)" : "translateY(-32px)",
-          opacity: mounted ? 1 : 0,
-          transition:
-            "transform 400ms cubic-bezier(0.4, 0, 0.2, 1), opacity 400ms cubic-bezier(0.4, 0, 0.2, 1), background-color 300ms, border-color 300ms, box-shadow 300ms",
-        }}
       >
         <nav className="max-w-6xl mx-auto h-20 flex items-center justify-between gap-4">
           <div className="flex-shrink-0">
@@ -160,7 +153,9 @@ export function Header({ locale }: HeaderProps) {
                 }
                 className="group p-2 lg:p-2.5 rounded-lg cursor-pointer text-muted-foreground transition-colors duration-300 hover:text-primary active:scale-95"
                 aria-label={
-                  resolvedTheme === "dark" ? ui.switchToLight : ui.switchToDark
+                  resolvedTheme === "dark"
+                    ? ui.switchToLight
+                    : ui.switchToDark
                 }
                 aria-pressed={resolvedTheme === "dark"}
               >
@@ -256,14 +251,14 @@ export function Header({ locale }: HeaderProps) {
                   setIsMobileMenuOpen(false);
                   track("cta_click", { location: "mobile_menu" });
                 }}
-                className="relative mx-auto mt-8 mb-12 flex w-fit items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-base font-medium text-foreground shadow-[0_0_12px_rgba(0,0,0,0.15)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_20px_rgba(0,0,0,0.25)] dark:text-black dark:shadow-[0_0_12px_rgba(0,255,227,0.08)] dark:hover:shadow-[0_0_20px_rgba(0,255,227,0.25)] active:scale-95 active:duration-75"
+                className="relative mx-auto mt-8 mb-8 flex w-fit items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-base font-medium text-foreground shadow-[0_0_12px_rgba(0,0,0,0.15)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_20px_rgba(0,0,0,0.25)] dark:text-black dark:shadow-[0_0_12px_rgba(0,255,227,0.08)] dark:hover:shadow-[0_0_20px_rgba(0,255,227,0.25)] active:scale-95 active:duration-75"
               >
                 {ui.getInTouch}
               </a>
             </div>
 
-            <div className="w-full border-t border-border/70 py-8 mt-auto">
-              <div className="flex flex-col items-center gap-8">
+            <div className="w-full border-t border-border/70 pt-4 pb-1 mt-auto">
+              <div className="flex flex-col items-center gap-2">
                 {mounted && (
                   <button
                     type="button"
