@@ -262,7 +262,7 @@ export function Header({ locale }: HeaderProps) {
               </a>
             </div>
 
-            <div className="w-full border-t border-border/70 py-10 mt-auto">
+            <div className="w-full border-t border-border/70 py-8 mt-auto">
               <div className="flex flex-col items-center gap-8">
                 {mounted && (
                   <button
