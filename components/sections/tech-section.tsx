@@ -7,7 +7,7 @@ import { TechMobile } from "../ui/tech-mobile";
 import { Reveal } from "@/components/ui/reveal";
 import type { TechListProps } from "../ui/tech-list";
 import { getLocaleContent, type Locale } from "@/lib/i18n";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown } from "@/lib/icons";
 import { useUmami } from "@/hooks/use-umami";
 
 const InteractiveTechList = TechList as ComponentType<TechListProps>;
@@ -27,11 +27,13 @@ export function TechSection({ locale }: TechSectionProps) {
     techName: string;
     requestId: number;
   } | null>(null);
+  const [isConstellationVisible, setIsConstellationVisible] = useState(false); // ← NOVO
   const requestCounterRef = useRef(0);
   const constellationRef = useRef<HTMLDivElement | null>(null);
   const listRef = useRef<HTMLDivElement | null>(null);
   const toggleButtonRef = useRef<HTMLDivElement | null>(null);
   const toggleButtonElementRef = useRef<HTMLButtonElement | null>(null);
+  const sectionRef = useRef<HTMLDivElement | null>(null); // ← NOVO
 
   const handleTechListClick = (techName: string) => {
     track('tech_list_click', { tech: techName });
@@ -41,6 +43,30 @@ export function TechSection({ locale }: TechSectionProps) {
       requestId: requestCounterRef.current,
     });
   };
+
+  // ← NOVO: Intersection Observer para lazy load
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          setIsConstellationVisible(entry.isIntersecting);
+        });
+      },
+      {
+        threshold: 0.1, // Trigger quando 10% da seção estiver visível
+        rootMargin: "100px", // Começa a carregar 100px antes
+      }
+    );
+
+    observer.observe(section);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
 
   useEffect(() => {
     if (!showListOnDesktop) return;
@@ -87,7 +113,11 @@ export function TechSection({ locale }: TechSectionProps) {
   }, [showListOnDesktop]);
 
   return (
-    <section id="tech" className="py-16 px-6 md:px-12 lg:px-24 relative">
+    <section
+      id="tech"
+      ref={sectionRef} // ← NOVO
+      className="py-16 px-6 md:px-12 lg:px-24 relative"
+    >
       <div
         className="absolute inset-0 overflow-hidden pointer-events-none"
         aria-hidden="true"
@@ -112,11 +142,18 @@ export function TechSection({ locale }: TechSectionProps) {
         <Reveal animation="fadeUp" delay={200} threshold={0.2}>
           <div className="tech-desktop-only relative rounded-2xl border border-slate-700/60 bg-black overflow-hidden shadow-[0_0_12px_rgba(0,0,0,0.35)] hover:shadow-[0_0_20px_rgba(0,0,0,0.45)] hover:border-[rgba(0,255,227,0.4)] dark:shadow-[0_0_12px_rgba(0,255,227,0.08)] dark:hover:shadow-[0_0_20px_rgba(0,255,227,0.15)] dark:hover:border-[rgba(0,255,227,0.4)] transition-all duration-300">
             <div ref={constellationRef} className="relative">
-              <TechConstellation
-                externalSelectionRequest={externalSelectionRequest}
-                onSelectedTechsChange={setSelectedTechNames}
-                instructions={tech.constellationInstructions}
-              />
+              {/* ← NOVO: Conditional render */}
+              {isConstellationVisible ? (
+                <TechConstellation
+                  externalSelectionRequest={externalSelectionRequest}
+                  onSelectedTechsChange={setSelectedTechNames}
+                  instructions={tech.constellationInstructions}
+                />
+              ) : (
+                <div className="w-full h-[500px] md:h-[600px] bg-black flex items-center justify-center">
+                  <div className="text-slate-500 text-sm">Loading constellation...</div>
+                </div>
+              )}
 
               <div
                 className="absolute top-4 left-4 w-8 h-8 border-l-2 border-t-2 border-slate-600 rounded-tl-lg"
@@ -146,12 +183,15 @@ export function TechSection({ locale }: TechSectionProps) {
                   : "max-h-0 opacity-0 pointer-events-none"
               }`}
             >
-              <div className="border-t border-slate-700/60 px-8 py-8 bg-black">
-                <InteractiveTechList
-                  onTechClick={handleTechListClick}
-                  selectedTechNames={selectedTechNames}
-                />
-              </div>
+              {/* ← NOVO: Só renderiza se estiver aberto */}
+              {showListOnDesktop && (
+                <div className="border-t border-slate-700/60 px-8 py-8 bg-black">
+                  <InteractiveTechList
+                    onTechClick={handleTechListClick}
+                    selectedTechNames={selectedTechNames}
+                  />
+                </div>
+              )}
             </div>
 
             <div

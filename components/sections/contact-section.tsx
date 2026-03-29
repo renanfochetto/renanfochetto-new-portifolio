@@ -1,6 +1,6 @@
 "use client";
 
-import { Mail, Zap, ArrowUpRight, Share2 } from "lucide-react";
+import { Mail, Zap, ArrowUpRight, Share2 } from "@/lib/icons";
 import { SocialLinks } from "@/components/ui/social-links";
 import { Reveal } from "@/components/ui/reveal";
 import { getLocaleContent, type Locale } from "@/lib/i18n";

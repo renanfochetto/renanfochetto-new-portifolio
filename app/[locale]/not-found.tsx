@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { BrandLogo } from "@/components/ui/brand-logo";
-import { ArrowRight, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronRight } from "@/lib/icons";
 import { useEffect, useState } from "react";
 import { type Locale } from "@/config/i18n-config";
 import { getLocaleContent } from "@/lib/i18n";

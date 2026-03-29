@@ -4,7 +4,7 @@ import "@/app/globals.css";
 import "@/app/fonts.css"; // ← ADICIONAR
 import { useEffect, useState } from "react";
 import { BrandLogo } from "@/components/ui/brand-logo";
-import { XCircle } from "lucide-react";
+import { XCircle } from "@/lib/icons";
 import { getLocaleContent, type Locale } from "@/lib/i18n";
 
 type Props = {

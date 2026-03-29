@@ -68,6 +68,8 @@ export function TechConstellation({
   const starParticlesRef = useRef<Star[]>([]);
   const animationRef = useRef<number | null>(null);
   const lastProcessedRequestIdRef = useRef<number>(-1);
+  const isVisibleRef = useRef(true); // ← NOVO
+  const containerObserverRef = useRef<IntersectionObserver | null>(null); // ← NOVO
   const { track } = useUmami();
 
   const SPACE_LABEL_RGB = "255,255,255";
@@ -414,6 +416,37 @@ export function TechConstellation({
     return () => window.removeEventListener("resize", handleResize);
   }, [initializePositions]);
 
+  // ← NOVO: Intersection Observer - pausa quando fora do viewport
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          isVisibleRef.current = entry.isIntersecting;
+
+          if (!entry.isIntersecting) {
+            if (animationRef.current) {
+              cancelAnimationFrame(animationRef.current);
+              animationRef.current = null;
+            }
+          } else {
+            if (!animationRef.current && dimensions.width && dimensions.height) {
+              animationRef.current = requestAnimationFrame(draw);
+            }
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: "50px" }
+    );
+
+    observer.observe(container);
+    containerObserverRef.current = observer;
+
+    return () => observer.disconnect();
+  }, [draw, dimensions]);
+
   useEffect(() => {
     if (dimensions.width && dimensions.height) {
       if (animationRef.current) cancelAnimationFrame(animationRef.current);
@@ -424,6 +457,7 @@ export function TechConstellation({
     };
   }, [draw, dimensions]);
 
+  // ← ATUALIZADO: Verifica isVisibleRef antes de reiniciar
   useEffect(() => {
     const handleVisibilityChange = () => {
       if (document.hidden) {
@@ -432,7 +466,7 @@ export function TechConstellation({
           animationRef.current = null;
         }
       } else {
-        if (!animationRef.current && dimensions.width && dimensions.height) {
+        if (!animationRef.current && dimensions.width && dimensions.height && isVisibleRef.current) {
           animationRef.current = requestAnimationFrame(draw);
         }
       }

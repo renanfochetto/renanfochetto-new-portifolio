@@ -1,6 +1,6 @@
 "use client";
 
-import { Github, Linkedin } from "lucide-react";
+import { Github, Linkedin } from "@/lib/icons";
 import { SOCIAL_LINKS } from "@/data/constants";
 import { useUmami } from "@/hooks/use-umami";
 

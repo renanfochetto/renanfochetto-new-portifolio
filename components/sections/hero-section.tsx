@@ -1,7 +1,7 @@
 "use client";
 
 import {useEffect, useState} from "react";
-import {ArrowDown, Mail} from "lucide-react";
+import {ArrowDown, Mail} from "@/lib/icons";
 import {SocialLinks} from "@/components/ui/social-links";
 import {CONTACT_EMAIL} from "@/data/constants";
 import {getLocaleContent, type Locale} from "@/lib/i18n";

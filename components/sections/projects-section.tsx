@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ExternalLink, Github, ChevronDown } from "lucide-react";
+import { ExternalLink, Github, ChevronDown } from "@/lib/icons";
 import { getProjects } from "@/data/projects";
 import { ProjectTag } from "@/components/ui/project-tag";
 import { Reveal, RevealStagger } from "@/components/ui/reveal";

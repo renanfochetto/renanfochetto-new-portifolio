@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown } from "@/lib/icons";
 import { i18n, type Locale } from "@/config/i18n-config";
 import { useUmami } from "@/hooks/use-umami";
 
