@@ -1,16 +1,28 @@
 import Script from 'next/script';
 
 export function UmamiAnalytics() {
+  const umamiBaseUrl = process.env.NEXT_PUBLIC_UMAMI_URL;
+  const websiteId = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
+
   // Só carrega em produção
   if (process.env.NODE_ENV !== 'production') {
     return null;
   }
 
+  // Não injeta analytics quando as variáveis não estiverem configuradas.
+  if (!umamiBaseUrl || !websiteId) {
+    return null;
+  }
+
+  const scriptSrc = umamiBaseUrl.endsWith('/')
+    ? `${umamiBaseUrl}script.js`
+    : `${umamiBaseUrl}/script.js`;
+
   return (
     <Script
       defer
-      src="https://analytics.renanfochetto.dev/script.js"
-      data-website-id="53b7f928-d83a-40ff-ad76-ddddaffc6543"
+      src={scriptSrc}
+      data-website-id={websiteId}
       strategy="afterInteractive"
     />
   );
