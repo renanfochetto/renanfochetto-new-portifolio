@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
     "lint:fix": "eslint . --ext .js,.jsx,.ts,.tsx --fix",
-    "lint:a11y": "eslint . --ext .js,.jsx,.ts,.tsx"
+    "lint:a11y": "eslint . --ext .js,.jsx,.ts,.tsx",
+    "optimize-svgs": "node scripts/optimize-svgs.js"
   },
   "dependencies": {
     "@vercel/analytics": "1.3.1",
@@ -35,6 +36,7 @@
     "eslint-config-next": "^16.2.1",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "postcss": "^8.5",
+    "svgo": "^4.0.1",
     "tailwindcss": "^4.1.9",
     "typescript": "^5"
   }
