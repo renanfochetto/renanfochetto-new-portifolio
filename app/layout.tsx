@@ -1,6 +1,7 @@
-import type { ReactNode } from "react";
-import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import type {ReactNode} from "react";
+import {Space_Grotesk, JetBrains_Mono} from "next/font/google";
 import "./globals.css";
+import {UmamiAnalytics} from "@/components/analytics/umami";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -12,15 +13,16 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-mono",
 });
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default function RootLayout({children}: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} font-sans antialiased bg-background`}
-        suppressHydrationWarning
-      >
-        {children}
-      </body>
+    <body
+      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} font-sans antialiased bg-background`}
+      suppressHydrationWarning
+    >
+    {children}
+    <UmamiAnalytics/>
+    </body>
     </html>
   );
 }
