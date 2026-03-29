@@ -8,6 +8,7 @@ import { Reveal } from "@/components/ui/reveal";
 import type { TechListProps } from "../ui/tech-list";
 import { getLocaleContent, type Locale } from "@/lib/i18n";
 import { ChevronDown } from "lucide-react";
+import { useUmami } from "@/hooks/use-umami";
 
 const InteractiveTechList = TechList as ComponentType<TechListProps>;
 
@@ -18,6 +19,7 @@ type TechSectionProps = {
 export function TechSection({ locale }: TechSectionProps) {
   const content = getLocaleContent(locale);
   const { tech, a11y } = content;
+  const { track } = useUmami();
 
   const [showListOnDesktop, setShowListOnDesktop] = useState(false);
   const [selectedTechNames, setSelectedTechNames] = useState<string[]>([]);
@@ -32,6 +34,7 @@ export function TechSection({ locale }: TechSectionProps) {
   const toggleButtonElementRef = useRef<HTMLButtonElement | null>(null);
 
   const handleTechListClick = (techName: string) => {
+    track('tech_list_click', { tech: techName });
     requestCounterRef.current += 1;
     setExternalSelectionRequest({
       techName,
@@ -158,7 +161,11 @@ export function TechSection({ locale }: TechSectionProps) {
               <button
                 ref={toggleButtonElementRef}
                 type="button"
-                onClick={() => setShowListOnDesktop((prev) => !prev)}
+                onClick={() => {
+                  const newState = !showListOnDesktop;
+                  setShowListOnDesktop(newState);
+                  track('tech_list_toggle', { action: newState ? 'open' : 'close' });
+                }}
                 aria-expanded={showListOnDesktop}
                 aria-controls="desktop-tech-list"
                 className="w-full px-8 py-3 flex items-center justify-center gap-2 text-sm font-medium text-slate-300 hover:text-white transition-all duration-200 cursor-pointer focus:outline-none focus-visible:bg-slate-700 focus-visible:text-white"

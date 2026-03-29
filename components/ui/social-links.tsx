@@ -1,5 +1,8 @@
+"use client";
+
 import { Github, Linkedin } from "lucide-react";
 import { SOCIAL_LINKS } from "@/data/constants";
+import { useUmami } from "@/hooks/use-umami";
 
 const iconMap = {
   github: Github,
@@ -12,25 +15,33 @@ interface SocialLinksProps {
 }
 
 export function SocialLinks({
-                              variant = "default",
-                              className = "",
-                            }: SocialLinksProps) {
+  variant = "default",
+  className = "",
+}: SocialLinksProps) {
+  const { track } = useUmami();
+
+  const handleClick = (platform: string) => {
+    track("social_click", { platform });
+  };
+
   if (variant === "icon-only") {
     return (
       <div className={`flex items-center gap-4 ${className}`}>
         {SOCIAL_LINKS.map((link) => {
           const Icon = iconMap[link.icon as keyof typeof iconMap];
+
           return (
             <a
               key={link.name}
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group/icon inline-block p-2.5 rounded-full border border-transparent hover:bg-primary hover:border-primary transition-all duration-300 active:scale-95 active:duration-100"
+              onClick={() => handleClick(link.name)}
+              className="group/icon inline-block rounded-full border border-transparent p-2.5 transition-all duration-300 hover:border-primary hover:bg-primary active:scale-95 active:duration-100"
               aria-label={link.name}
             >
               <Icon
-                className="w-5 h-5 text-muted-foreground group-hover/icon:text-foreground dark:group-hover/icon:text-black transition-colors duration-300"
+                className="h-5 w-5 text-muted-foreground transition-colors duration-300 group-hover/icon:text-foreground dark:group-hover/icon:text-black"
                 aria-hidden="true"
               />
             </a>
@@ -44,18 +55,20 @@ export function SocialLinks({
     <div className={`flex items-center gap-6 ${className}`}>
       {SOCIAL_LINKS.map((link) => {
         const Icon = iconMap[link.icon as keyof typeof iconMap];
+
         return (
           <a
             key={link.name}
             href={link.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2.5 text-muted-foreground hover:text-foreground transition-all duration-300 relative active:scale-95 active:duration-100"
+            onClick={() => handleClick(link.name)}
+            className="group relative inline-flex items-center gap-2.5 text-muted-foreground transition-all duration-300 hover:text-foreground active:scale-95 active:duration-100"
           >
-            <Icon className="w-5 h-5" aria-hidden="true" />
-            <span className="text-base relative">
+            <Icon className="h-5 w-5" aria-hidden="true" />
+            <span className="relative text-base">
               {link.name}
-              <span className="absolute -bottom-1 left-0 w-0 h-px bg-primary group-hover:w-full transition-all duration-300" />
+              <span className="absolute -bottom-1 left-0 h-px w-0 bg-primary transition-all duration-300 group-hover:w-full" />
             </span>
           </a>
         );

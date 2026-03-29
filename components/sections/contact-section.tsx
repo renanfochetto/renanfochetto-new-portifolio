@@ -4,6 +4,7 @@ import { Mail, Zap, ArrowUpRight, Share2 } from "lucide-react";
 import { SocialLinks } from "@/components/ui/social-links";
 import { Reveal } from "@/components/ui/reveal";
 import { getLocaleContent, type Locale } from "@/lib/i18n";
+import { EmailLink } from "@/components/ui/email-link";
 
 type ContactSectionProps = {
   locale: Locale;
@@ -36,10 +37,9 @@ export function ContactSection({ locale }: ContactSectionProps) {
 
         <div className="grid md:grid-cols-2 gap-4 mb-12">
           <Reveal animation="fadeUp" delay={200} threshold={0.2}>
-            <a
-              href={`mailto:${contact.email.address}`}
+            <EmailLink
+              email={contact.email.address}
               className="group block p-6 rounded-2xl border border-border bg-card transition-all duration-300 shadow-[0_0_12px_rgba(0,0,0,0.15)] hover:shadow-[0_0_20px_rgba(0,0,0,0.25)] hover:border-primary/50 dark:shadow-[0_0_12px_rgba(0,255,227,0.08)] dark:hover:shadow-[0_0_20px_rgba(0,255,227,0.15)] dark:hover:border-[rgba(0,255,227,0.5)] active:scale-[0.98] active:duration-100"
-              aria-label={`${contact.email.label}: ${contact.email.address}`}
             >
               <div className="flex items-start justify-between mb-4">
                 <Mail className="w-5 h-5 text-primary" aria-hidden="true" />
@@ -57,7 +57,7 @@ export function ContactSection({ locale }: ContactSectionProps) {
               <p className="text-sm text-muted-foreground mt-1">
                 {contact.email.subtext}
               </p>
-            </a>
+            </EmailLink>
           </Reveal>
 
           <Reveal animation="fadeUp" delay={350} threshold={0.2}>

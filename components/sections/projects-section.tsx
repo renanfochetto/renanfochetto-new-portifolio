@@ -6,6 +6,7 @@ import { getProjects } from "@/data/projects";
 import { ProjectTag } from "@/components/ui/project-tag";
 import { Reveal, RevealStagger } from "@/components/ui/reveal";
 import { getLocaleContent, type Locale } from "@/lib/i18n";
+import { useUmami } from "@/hooks/use-umami";
 
 type ProjectsSectionProps = {
   locale: Locale;
@@ -13,6 +14,7 @@ type ProjectsSectionProps = {
 
 export function ProjectsSection({ locale }: ProjectsSectionProps) {
   const [showAll, setShowAll] = useState(false);
+  const { track } = useUmami();
 
   const content = getLocaleContent(locale);
   const { projects: projectsContent, ui } = content;
@@ -115,7 +117,10 @@ export function ProjectsSection({ locale }: ProjectsSectionProps) {
                           target="_blank"
                           rel="noopener noreferrer"
                           className="group/icon inline-block p-3 rounded-full border bg-secondary/50 border-border transition-all duration-300 hover:bg-primary hover:border-primary active:scale-95 active:duration-100 group-hover:bg-secondary group-focus-within:bg-secondary"
-                          onClick={(e) => e.stopPropagation()}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            track('project_github_click', { project: project.title });
+                          }}
                           aria-label={`View ${project.title} on GitHub`}
                         >
                           <Github
@@ -129,6 +134,10 @@ export function ProjectsSection({ locale }: ProjectsSectionProps) {
                           href={project.links.site}
                           target="_blank"
                           rel="noopener noreferrer"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            track('project_demo_click', { project: project.title });
+                          }}
                           className="group/icon inline-block p-3 rounded-full border bg-secondary/50 border-border transition-all duration-300 hover:bg-primary hover:border-primary active:scale-95 active:duration-100 group-hover:bg-primary group-hover:border-primary group-focus-within:bg-primary group-focus-within:border-primary"
                           aria-label={`Visit ${project.title} website`}
                         >

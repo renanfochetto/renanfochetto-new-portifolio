@@ -1,20 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { ArrowDown, Mail } from "lucide-react";
-import { SocialLinks } from "@/components/ui/social-links";
-import { CONTACT_EMAIL } from "@/data/constants";
-import { getLocaleContent, type Locale } from "@/lib/i18n";
+import {useEffect, useState} from "react";
+import {ArrowDown, Mail} from "lucide-react";
+import {SocialLinks} from "@/components/ui/social-links";
+import {CONTACT_EMAIL} from "@/data/constants";
+import {getLocaleContent, type Locale} from "@/lib/i18n";
+import {EmailLink} from "@/components/ui/email-link";
 
 type HeroSectionProps = {
   locale: Locale;
 };
 
-export function HeroSection({ locale }: HeroSectionProps) {
+export function HeroSection({locale}: HeroSectionProps) {
   const [mounted, setMounted] = useState(false);
   const [gridOpacity, setGridOpacity] = useState(1);
   const content = getLocaleContent(locale);
-  const { hero, ui, a11y } = content;
+  const {hero, ui, a11y} = content;
 
   useEffect(() => {
     const timer = setTimeout(() => setMounted(true), 50);
@@ -29,7 +30,7 @@ export function HeroSection({ locale }: HeroSectionProps) {
     };
 
     handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("scroll", handleScroll, {passive: true});
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -47,7 +48,7 @@ export function HeroSection({ locale }: HeroSectionProps) {
               linear-gradient(90deg, rgba(15, 23, 42, 0.09) 1px, transparent 1px)
             `,
             backgroundSize: "36px 36px",
-            opacity: 0.32 * gridOpacity,
+            opacity: 0.34 * gridOpacity,
             transition: "opacity 120ms linear",
           }}
           aria-hidden="true"
@@ -60,7 +61,7 @@ export function HeroSection({ locale }: HeroSectionProps) {
               linear-gradient(90deg, rgba(0, 255, 227, 0.1) 1px, transparent 1px)
             `,
             backgroundSize: "36px 36px",
-            opacity: 0.24 * gridOpacity,
+            opacity: 0.28 * gridOpacity,
             transition: "opacity 120ms linear",
           }}
           aria-hidden="true"
@@ -86,8 +87,9 @@ export function HeroSection({ locale }: HeroSectionProps) {
           }`}
         >
           <span className="text-muted-foreground">{hero.greeting}</span>
-          <br />
-          <span className="text-foreground inline-block hover:scale-105 transition-transform duration-300 cursor-default">
+          <br/>
+          <span
+            className="text-foreground inline-block hover:scale-105 transition-transform duration-300 cursor-default">
             {hero.name}
           </span>
         </h1>
@@ -96,7 +98,7 @@ export function HeroSection({ locale }: HeroSectionProps) {
           className={`text-base sm:text-lg md:text-xl lg:text-[1.4rem] text-primary font-semibold mb-6 md:mb-8 transition-opacity duration-300 ${
             mounted ? "opacity-100" : "opacity-0"
           }`}
-          style={{ transitionDelay: mounted ? "100ms" : "0ms" }}
+          style={{transitionDelay: mounted ? "100ms" : "0ms"}}
         >
           {hero.title}
         </p>
@@ -105,12 +107,13 @@ export function HeroSection({ locale }: HeroSectionProps) {
           className={`text-base sm:text-lg md:text-xl lg:text-[1.5rem] text-muted-foreground max-w-4xl leading-relaxed mb-8 md:mb-10 transition-opacity duration-300 ${
             mounted ? "opacity-100" : "opacity-0"
           }`}
-          style={{ transitionDelay: mounted ? "200ms" : "0ms" }}
+          style={{transitionDelay: mounted ? "200ms" : "0ms"}}
         >
           {hero.description}{" "}
           {hero.keywords.map((keyword, index) => (
             <span key={keyword}>
-              <span className="text-foreground font-medium inline-block hover:scale-105 transition-transform duration-200 cursor-default">
+              <span
+                className="text-foreground font-medium inline-block hover:scale-105 transition-transform duration-200 cursor-default">
                 {keyword}
               </span>
               {index < hero.keywords.length - 1 &&
@@ -124,25 +127,26 @@ export function HeroSection({ locale }: HeroSectionProps) {
           className={`flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-4 sm:gap-6 transition-opacity duration-300 ${
             mounted ? "opacity-100" : "opacity-0"
           }`}
-          style={{ transitionDelay: mounted ? "300ms" : "0ms" }}
+          style={{transitionDelay: mounted ? "300ms" : "0ms"}}
         >
-          <a
-            href={`mailto:${CONTACT_EMAIL}`}
+          <EmailLink
+            email={CONTACT_EMAIL}
             className="group inline-flex items-center gap-2.5 text-muted-foreground hover:text-foreground transition-all duration-200 relative active:scale-95 active:duration-100"
           >
-            <Mail className="w-5 h-5" aria-hidden="true" />
+            <Mail className="w-5 h-5" aria-hidden="true"/>
             <span className="text-sm sm:text-base font-mono relative">
               {CONTACT_EMAIL}
-              <span className="absolute -bottom-1 left-0 w-0 h-px bg-primary group-hover:w-full transition-all duration-300" />
-            </span>
-          </a>
+              <span
+                className="absolute -bottom-1 left-0 w-0 h-px bg-primary group-hover:w-full transition-all duration-300"/>
+  </span>
+          </EmailLink>
 
           <div
             className="h-px w-8 bg-border hidden sm:block"
             aria-hidden="true"
           />
 
-          <SocialLinks variant="default" />
+          <SocialLinks variant="default"/>
         </div>
       </div>
 
@@ -151,11 +155,12 @@ export function HeroSection({ locale }: HeroSectionProps) {
         className={`group inline-block absolute bottom-6 md:bottom-8 left-1/2 -translate-x-1/2 z-10 active:scale-95 transition-all duration-300 ${
           mounted ? "opacity-100" : "opacity-0"
         }`}
-        style={{ transitionDelay: mounted ? "400ms" : "0ms" }}
+        style={{transitionDelay: mounted ? "400ms" : "0ms"}}
         aria-label={a11y.scrollToNextSection}
       >
         <div className="flex flex-col items-center gap-2">
-          <span className="text-xs text-muted-foreground group-hover:text-foreground font-mono transition-colors duration-200">
+          <span
+            className="text-xs text-muted-foreground group-hover:text-foreground font-mono transition-colors duration-200">
             {ui.scroll}
           </span>
           <ArrowDown

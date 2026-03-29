@@ -11,6 +11,7 @@ import {
   type TechLevel,
   type TechCategory,
 } from "@/data/tech-stack";
+import { useUmami } from "@/hooks/use-umami";
 
 interface TechWithPosition extends TechStack {
   x: number;
@@ -67,6 +68,7 @@ export function TechConstellation({
   const starParticlesRef = useRef<Star[]>([]);
   const animationRef = useRef<number | null>(null);
   const lastProcessedRequestIdRef = useRef<number>(-1);
+  const { track } = useUmami();
 
   const SPACE_LABEL_RGB = "255,255,255";
 
@@ -160,6 +162,8 @@ export function TechConstellation({
   );
 
   const toggleCategory = useCallback((category: string) => {
+    track('tech_filter_click', { category });
+
     setActiveCategories((prev) => {
       const newSet = new Set(prev);
       if (newSet.has(category)) {
@@ -187,7 +191,7 @@ export function TechConstellation({
 
       return newSet;
     });
-  }, []);
+  }, [track]);
 
   const toggleTechSelection = useCallback(
     (techName: string) => {
@@ -195,6 +199,8 @@ export function TechConstellation({
         (t) => t.name === techName
       );
       if (!clickedTech) return;
+
+      track('tech_click', { tech: techName, category: clickedTech.category });
 
       if (
         activeCategories.size > 0 &&
@@ -216,7 +222,7 @@ export function TechConstellation({
       setClickAnimation({ skillName: techName, startTime: Date.now() });
       setTimeout(() => setClickAnimation(null), 300);
     },
-    [activeCategories]
+    [activeCategories, track]
   );
 
   const isTechVisible = useCallback(

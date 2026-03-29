@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { i18n, type Locale } from "@/config/i18n-config";
+import { useUmami } from "@/hooks/use-umami";
 
 type LanguageSwitcherProps = {
   currentLocale: Locale;
@@ -34,6 +35,7 @@ export function LanguageSwitcher({
 function DesktopSwitcher({ currentLocale }: { currentLocale: Locale }) {
   const [isOpen, setIsOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const { track } = useUmami();
 
   useEffect(() => {
     if (!isOpen) return;
@@ -91,7 +93,10 @@ function DesktopSwitcher({ currentLocale }: { currentLocale: Locale }) {
             <Link
               key={locale}
               href={`/${locale}`}
-              onClick={() => setIsOpen(false)}
+              onClick={() => {
+                setIsOpen(false);
+                track('language_change', { from: currentLocale, to: locale });
+            }}
               className={`flex w-full items-center rounded-[8px] px-2 py-1 text-sm font-medium transition-all duration-200 active:scale-95 ${
                 isActive
                   ? "bg-primary text-black"
@@ -110,6 +115,7 @@ function DesktopSwitcher({ currentLocale }: { currentLocale: Locale }) {
 }
 
 function MobileSwitcher({ currentLocale }: { currentLocale: Locale }) {
+  const { track } = useUmami();
   const currentLocaleIndex = i18n.locales.indexOf(currentLocale);
   const safeLocaleIndex = currentLocaleIndex >= 0 ? currentLocaleIndex : 0;
   const mobileLocaleIndicatorClass =
@@ -133,6 +139,7 @@ function MobileSwitcher({ currentLocale }: { currentLocale: Locale }) {
             <Link
               key={locale}
               href={`/${locale}`}
+              onClick={() => track('language_change', { from: currentLocale, to: locale })}
               className={`relative z-10 inline-flex items-center justify-center rounded-md px-2.5 py-2 text-center text-sm leading-none font-semibold whitespace-nowrap transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95 ${
                 isActive
                   ? "text-black [text-shadow:none]"

@@ -2,6 +2,7 @@ import type {ReactNode} from "react";
 import {Space_Grotesk, JetBrains_Mono} from "next/font/google";
 import "./globals.css";
 import {UmamiAnalytics} from "@/components/analytics/umami";
+import {ScrollTracker} from "@/components/analytics/scroll-tracker";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -22,6 +23,7 @@ export default function RootLayout({children}: { children: ReactNode }) {
     >
     {children}
     <UmamiAnalytics/>
+    <ScrollTracker/>
     </body>
     </html>
   );
