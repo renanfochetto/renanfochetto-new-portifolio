@@ -1,5 +1,7 @@
 export type Locale = "pt" | "en" | "es";
 
+export const locales: Locale[] = ["pt", "en", "es"];
+
 // ============================================
 // METADATA - SEO & Social
 // ============================================
