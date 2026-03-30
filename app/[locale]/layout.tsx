@@ -4,7 +4,7 @@ import { ThemeProvider } from "@/components/providers/theme-provider";
 import { getLocaleContent, type Locale, locales } from "@/lib/i18n";
 import { UmamiAnalytics } from "@/components/analytics/umami";
 import { ScrollTracker } from "@/components/analytics/scroll-tracker";
-import "../fonts.css";
+import { jetbrainsMono, spaceGrotesk } from "@/app/fonts";
 import "../globals.css";
 
 const SITE_URL = "https://renanfochetto.dev";
@@ -82,35 +82,10 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} suppressHydrationWarning>
-    <head>
-      <link
-        rel="preload"
-        href="/fonts/space-grotesk/SpaceGrotesk-Medium.woff2"
-        as="font"
-        type="font/woff2" crossOrigin="anonymous"
-      />
-      <link
-        rel="preload"
-        href="/fonts/space-grotesk/SpaceGrotesk-SemiBold.woff2"
-        as="font"
-        type="font/woff2" crossOrigin="anonymous"
-      />
-      <link
-        rel="preload"
-        href="/fonts/space-grotesk/SpaceGrotesk-Bold.woff2"
-        as="font"
-        type="font/woff2"
-        crossOrigin="anonymous"
-      />
-      <link
-        rel="preload"
-        href="/fonts/jetbrains-mono/JetBrainsMono-Regular.woff2"
-        as="font"
-        type="font/woff2"
-        crossOrigin="anonymous"
-      />
-    </head>
-    <body className="font-sans antialiased bg-background" suppressHydrationWarning>
+    <body
+      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} font-sans antialiased bg-background`}
+      suppressHydrationWarning
+    >
     <ThemeProvider>
       {children}
     </ThemeProvider>

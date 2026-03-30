@@ -1,8 +1,8 @@
 "use client";
 
 import "@/app/globals.css";
-import "@/app/fonts.css"; // ← ADICIONAR
 import { useEffect, useState } from "react";
+import { jetbrainsMono, spaceGrotesk } from "@/app/fonts";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { XCircle } from "@/lib/icons";
 import { getLocaleContent, type Locale } from "@/lib/i18n";
@@ -49,7 +49,9 @@ export default function GlobalError({ error, reset }: Props) {
     <head>
       <title>{content.title}</title>
     </head>
-    <body className="font-sans antialiased relative min-h-screen bg-background overflow-hidden flex items-center justify-center px-6 py-12">
+    <body
+      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} font-sans antialiased relative min-h-screen bg-background overflow-hidden flex items-center justify-center px-6 py-12`}
+    >
     {/* Animated Background Elements */}
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
       {/* Large blur gradient */}
