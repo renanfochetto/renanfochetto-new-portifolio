@@ -17,6 +17,11 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
+
+  if (!locales.includes(locale as Locale)) {
+    notFound();
+  }
+
   const content = getLocaleContent(locale as Locale);
 
   return {
@@ -78,24 +83,28 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} suppressHydrationWarning>
     <head>
-      {/* Preload 3 pesos mais críticos */}
-      <link
-        rel="preload"
-        href="/fonts/space-grotesk/SpaceGrotesk-Regular.woff2"
-        as="font"
-        type="font/woff2"
-        crossOrigin="anonymous"
-      />
       <link
         rel="preload"
         href="/fonts/space-grotesk/SpaceGrotesk-Medium.woff2"
         as="font"
+        type="font/woff2" crossOrigin="anonymous"
+      />
+      <link
+        rel="preload"
+        href="/fonts/space-grotesk/SpaceGrotesk-SemiBold.woff2"
+        as="font"
+        type="font/woff2" crossOrigin="anonymous"
+      />
+      <link
+        rel="preload"
+        href="/fonts/space-grotesk/SpaceGrotesk-Bold.woff2"
+        as="font"
         type="font/woff2"
         crossOrigin="anonymous"
       />
       <link
         rel="preload"
-        href="/fonts/space-grotesk/SpaceGrotesk-SemiBold.woff2"
+        href="/fonts/jetbrains-mono/JetBrainsMono-Regular.woff2"
         as="font"
         type="font/woff2"
         crossOrigin="anonymous"
