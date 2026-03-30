@@ -30,7 +30,7 @@ function getPreferredLocale(request: NextRequest): string {
   return defaultLocale;
 }
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
 
   // Skip if already has locale or is static file
@@ -56,3 +56,4 @@ export const config = {
     "/((?!_next/static|_next/image|favicon|icons|.*\\.svg|.*\\.png|.*\\.jpg).*)",
   ],
 };
+
