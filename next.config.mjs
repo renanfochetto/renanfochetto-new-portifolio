@@ -1,4 +1,7 @@
 /** @type {import('next').NextConfig} */
+
+const isDev = process.env.NODE_ENV === 'development';
+
 const nextConfig = {
   typescript: {
     ignoreBuildErrors: false,
@@ -40,11 +43,11 @@ const nextConfig = {
             key: 'Content-Security-Policy',
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://va.vercel-scripts.com https://analytics.renanfochetto.dev",
-              "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+              `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''} https://analytics.renanfochetto.dev`,
+              "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: https:",
-              "font-src 'self' data: https://fonts.gstatic.com",
-              "connect-src 'self' https://va.vercel-scripts.com https://vitals.vercel-insights.com https://analytics.renanfochetto.dev",
+              "font-src 'self'",
+              "connect-src 'self' https://analytics.renanfochetto.dev",
               "frame-src 'none'",
               "base-uri 'self'",
               "form-action 'self'",
