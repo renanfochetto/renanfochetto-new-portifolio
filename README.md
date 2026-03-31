@@ -1,64 +1,56 @@
 # Renan Fochetto - Portfolio
 
-Portfolio pessoal com foco em UX, acessibilidade, SEO e internacionalizacao, construido com Next.js (App Router).
+English | [Português](./README.pt-BR.md) | [Español](./README.es.md)
 
-[Next.js 16](https://nextjs.org/) · [TypeScript 5](https://www.typescriptlang.org/) · [Tailwind CSS 4](https://tailwindcss.com/)
+<p>
+  <a href="https://nextjs.org/"><img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-0A0A0A?logo=next.js"></a>
+  <a href="https://react.dev/"><img alt="React 19" src="https://img.shields.io/badge/React-19-149ECA?logo=react"></a>
+  <a href="https://www.typescriptlang.org/"><img alt="TypeScript 5" src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white"></a>
+  <a href="./LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-22C55E"></a>
+</p>
 
-## Sobre
+Production-ready personal portfolio built with Next.js App Router, focused on performance, accessibility, SEO, and UX.
 
-Este projeto apresenta o portfolio de Front-End com:
+**Live**: `https://renanfochetto.dev`
 
-- i18n com 3 idiomas (`en`, `pt`, `es`)
-- tema dark/light com `next-themes`
-- secao interativa de tecnologias com canvas (`tech constellation`)
-- analytics com Umami (somente em producao)
-- configuracoes de SEO no App Router
-- headers de seguranca no `next.config.mjs`
+## ✨ Why this project stands out
 
-## Stack atual (verificada)
+- Multilingual experience: `en`, `pt`, `es`
+- Theme system with persistent light/dark preference
+- Interactive Tech Constellation (canvas + keyboard-friendly fallback list)
+- Custom error pages: `not-found`, `error`, and `global-error`
+- Privacy-friendly analytics with Umami (production only)
+- Technical SEO setup (`robots`, `sitemap`, locale-aware metadata)
+- Security headers and CSP configured in `next.config.mjs`
 
-- Framework: `next@16.2.1`
-- React: `react@19.2.0` / `react-dom@19.2.0`
-- Linguagem: TypeScript (`^5`)
-- Estilos: Tailwind CSS (`^4.1.9`)
-- Tema: `next-themes`
-- Icones: `lucide-react`
-- Fontes: `Space Grotesk` e `JetBrains Mono`
+## 🛠️ Tech stack
 
-## Como rodar
+- `next@16.2.1`
+- `react@19.2.0` + `react-dom@19.2.0`
+- `typescript@^5`
+- `tailwindcss@^4.1.9`
+- `next-themes`
+- `lucide-react`
+- local fonts via `next/font/local` (`Space Grotesk`, `JetBrains Mono`)
 
-Pre-requisito: Node.js 18+
+## 🎨 Visual identity notes
 
-Opcional (analytics em producao): copie `.env.example` para `.env.local` e preencha as variaveis do Umami.
+The interface follows a dual-accent identity across themes:
 
-```bash
-npm install
-npm run dev
-```
+- light mode uses a warm red accent
+- dark mode uses a cyan accent
+- minimal, high-contrast cards with subtle glow and motion
 
-Aplicacao local: `http://localhost:3000`
-
-## Scripts
-
-```bash
-npm run dev
-npm run build
-npm run start
-npm run lint
-npm run lint:fix
-npm run lint:a11y
-```
-
-## Estrutura do projeto
+## 🗂️ Project structure
 
 ```text
 renanfochetto-new-portifolio/
 ├── app/
 │   ├── [locale]/
+│   ├── global-error.tsx
 │   ├── globals.css
 │   ├── layout.tsx
 │   ├── not-found.tsx
-│   ├── global-error.tsx
 │   ├── robots.ts
 │   └── sitemap.ts
 ├── components/
@@ -73,71 +65,84 @@ renanfochetto-new-portifolio/
 ├── lib/
 ├── public/
 │   ├── .well-known/security.txt
+│   ├── fonts/
+│   ├── icons/
 │   └── humans.txt
-├── middleware.ts
+├── proxy.ts
 └── next.config.mjs
 ```
 
-## Internacionalizacao
+## 🚀 Getting started
 
-- Locales suportados: `en`, `pt`, `es`
-- Configuracao: `config/i18n-config.ts`
-- Conteudo de traducao: `lib/i18n.ts`
-- Middleware de idioma: `middleware.ts`
+Prerequisite: a Node.js version compatible with Next.js 16.
 
-Comportamento atual:
+```bash
+npm install
+npm run dev
+```
 
-- `/` redireciona com base no `Accept-Language`
-- locale padrao interno: `en`
+Open `http://localhost:3000`.
 
-## Analytics
+## 🔐 Environment variables
 
-- Implementacao: `components/analytics/umami.tsx`
-- O script do Umami e carregado apenas em producao
-- O script so e carregado quando `NEXT_PUBLIC_UMAMI_URL` e `NEXT_PUBLIC_UMAMI_WEBSITE_ID` estiverem definidos
-- Eventos customizados sao enviados por `hooks/use-umami.ts`
-
-Variaveis esperadas (ver `.env.example`):
+These variables are optional and only required to enable analytics:
 
 - `NEXT_PUBLIC_UMAMI_URL`
 - `NEXT_PUBLIC_UMAMI_WEBSITE_ID`
 
-## Seguranca
+If they are missing, the app still runs normally and does not inject Umami.
 
-Itens verificados:
+## 📜 Scripts
 
-- `Content-Security-Policy` configurada em `next.config.mjs`
-- `Strict-Transport-Security`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`
-- `security.txt` em `public/.well-known/security.txt`
+```bash
+npm run dev
+npm run build
+npm run start
+npm run lint
+npm run lint:fix
+npm run lint:a11y
+npm run optimize-svgs
+```
 
-## SEO
+## 🌍 i18n and routing
 
-Itens implementados:
+- supported locales: `en`, `pt`, `es`
+- i18n config: `config/i18n-config.ts`
+- translation/content source: `lib/i18n.ts`
+- root locale redirect based on `Accept-Language`: `proxy.ts`
 
-- `robots.ts`
-- `sitemap.ts`
-- `alternates.languages` (hreflang)
-- metadata por locale em `app/[locale]/layout.tsx`
-- JSON-LD (`Person` e `WebSite`) em `app/[locale]/layout.tsx`
+Current behavior:
 
-## Acessibilidade
+- `/` redirects to `/{locale}`
+- internal default locale is `en`
 
-O projeto contem recursos de acessibilidade como:
+## ♿ SEO, security, and accessibility
 
-- skip link (`components/ui/skip-link.tsx`)
-- labels e atributos ARIA em componentes interativos
-- suporte a reduced motion em estilos e hooks
+Implemented in the codebase:
 
-## Licenca
+- `app/robots.ts`
+- `app/sitemap.ts` with locale alternates
+- locale-aware metadata in `app/[locale]/layout.tsx`
+- CSP + security headers in `next.config.mjs`
+- `public/.well-known/security.txt`
+- skip link, ARIA attributes, keyboard support, and reduced-motion handling
 
-Este projeto esta licenciado sob a MIT License.
-Veja `LICENSE` para os detalhes completos.
+## ☁️ Deploy
 
-## Autor
+This project is ready for Node.js hosting using:
 
-Renan Fochetto
+```bash
+npm run build
+npm run start
+```
 
-- Site: `https://renanfochetto.dev`
+## 📄 License
+
+MIT License. See `LICENSE`.
+
+## 🤝 Contact
+
+- Website: `https://renanfochetto.dev`
 - Email: `self@renanfochetto.dev`
 - GitHub: `https://github.com/renanfochetto`
 - LinkedIn: `https://linkedin.com/in/renanfochetto`
