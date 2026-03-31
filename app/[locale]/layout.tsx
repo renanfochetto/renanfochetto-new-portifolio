@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { ThemeProvider } from "@/components/providers/theme-provider";
+import { Footer } from "@/components/layout/footer";
 import { getLocaleContent, type Locale, locales } from "@/lib/i18n";
 import { UmamiAnalytics } from "@/components/analytics/umami";
 import { ScrollTracker } from "@/components/analytics/scroll-tracker";
@@ -88,6 +89,7 @@ export default async function LocaleLayout({
     >
     <ThemeProvider>
       {children}
+      <Footer />
     </ThemeProvider>
     <UmamiAnalytics />
     <ScrollTracker />
