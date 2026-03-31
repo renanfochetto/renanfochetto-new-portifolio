@@ -27,13 +27,13 @@ export function TechSection({ locale }: TechSectionProps) {
     techName: string;
     requestId: number;
   } | null>(null);
-  const [isConstellationVisible, setIsConstellationVisible] = useState(false); // ← NOVO
+  const [isConstellationVisible, setIsConstellationVisible] = useState(false);
   const requestCounterRef = useRef(0);
   const constellationRef = useRef<HTMLDivElement | null>(null);
   const listRef = useRef<HTMLDivElement | null>(null);
   const toggleButtonRef = useRef<HTMLDivElement | null>(null);
   const toggleButtonElementRef = useRef<HTMLButtonElement | null>(null);
-  const sectionRef = useRef<HTMLDivElement | null>(null); // ← NOVO
+  const sectionRef = useRef<HTMLDivElement | null>(null);
 
   const handleTechListClick = (techName: string) => {
     track('tech_list_click', { tech: techName });
@@ -44,7 +44,6 @@ export function TechSection({ locale }: TechSectionProps) {
     });
   };
 
-  // ← NOVO: Intersection Observer para lazy load
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
@@ -56,8 +55,8 @@ export function TechSection({ locale }: TechSectionProps) {
         });
       },
       {
-        threshold: 0.1, // Trigger quando 10% da seção estiver visível
-        rootMargin: "100px", // Começa a carregar 100px antes
+        threshold: 0.1,
+        rootMargin: "100px",
       }
     );
 
@@ -115,7 +114,7 @@ export function TechSection({ locale }: TechSectionProps) {
   return (
     <section
       id="tech"
-      ref={sectionRef} // ← NOVO
+      ref={sectionRef}
       className="py-16 px-6 md:px-12 lg:px-24 relative"
     >
       <div
@@ -140,9 +139,8 @@ export function TechSection({ locale }: TechSectionProps) {
         </Reveal>
 
         <Reveal animation="fadeUp" delay={200} threshold={0.2}>
-          <div className="tech-desktop-only relative rounded-2xl border border-slate-700/60 bg-black overflow-hidden shadow-[0_0_12px_rgba(0,0,0,0.35)] hover:shadow-[0_0_20px_rgba(0,0,0,0.45)] hover:border-[rgba(0,255,227,0.4)] dark:shadow-[0_0_12px_rgba(0,255,227,0.08)] dark:hover:shadow-[0_0_20px_rgba(0,255,227,0.15)] dark:hover:border-[rgba(0,255,227,0.4)] transition-all duration-300">
+          <div className="tech-desktop-only relative rounded-2xl border border-slate-700/60 bg-black overflow-hidden shadow-[0_0_12px_rgba(0,0,0,0.35)] hover:shadow-[0_0_20px_rgba(0,0,0,0.45)] hover:border-[rgba(0,255,227,0.4)] dark:shadow-[0_0_12px_rgba(0,255,227,0.08)] dark:hover:shadow-[0_0_20px_rgba(0,255,227,0.15)] dark:hover:border-[rgba(0,255,227,0.4)] transition-[border-color,box-shadow] duration-300">
             <div ref={constellationRef} className="relative">
-              {/* ← NOVO: Conditional render */}
               {isConstellationVisible ? (
                 <TechConstellation
                   externalSelectionRequest={externalSelectionRequest}
@@ -177,13 +175,12 @@ export function TechSection({ locale }: TechSectionProps) {
               ref={listRef}
               id="desktop-tech-list"
               aria-hidden={!showListOnDesktop}
-              className={`overflow-hidden transition-all duration-500 ease-in-out ${
+              className={`overflow-hidden transition-[max-height,opacity] duration-500 ease-in-out ${
                 showListOnDesktop
                   ? "max-h-[600px] opacity-100 pointer-events-auto"
                   : "max-h-0 opacity-0 pointer-events-none"
               }`}
             >
-              {/* ← NOVO: Só renderiza se estiver aberto */}
               {showListOnDesktop && (
                 <div className="border-t border-slate-700/60 px-8 py-8 bg-black">
                   <InteractiveTechList
@@ -208,7 +205,7 @@ export function TechSection({ locale }: TechSectionProps) {
                 }}
                 aria-expanded={showListOnDesktop}
                 aria-controls="desktop-tech-list"
-                className="w-full px-8 py-3 flex items-center justify-center gap-2 text-sm font-medium text-slate-300 hover:text-white transition-all duration-200 cursor-pointer focus:outline-none focus-visible:bg-slate-700 focus-visible:text-white"
+                className="w-full px-8 py-3 flex items-center justify-center gap-2 text-sm font-medium text-slate-300 hover:text-white transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:bg-slate-700 focus-visible:text-white"
               >
                 <span>
                   {showListOnDesktop ? a11y.hideTechList : a11y.viewTechList}

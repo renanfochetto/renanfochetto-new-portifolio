@@ -89,7 +89,7 @@ export function TechList({
                         </span>
                         <span
                           aria-hidden="true"
-                          className={`h-2.5 w-2.5 rounded-full shrink-0 transition-all duration-200 ${
+                          className={`h-2.5 w-2.5 rounded-full shrink-0 transition-[opacity,transform] duration-200 ${
                             isSelected
                               ? "opacity-100 scale-110"
                               : "opacity-20 scale-100"
@@ -132,7 +132,7 @@ export function TechList({
                     setActiveCategories((prev) => [...prev, category]);
                   }
                 }}
-                className={`flex items-center gap-2 px-3 py-1.5 rounded-full whitespace-nowrap transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/40 ${
+                className={`flex items-center gap-2 px-3 py-1.5 rounded-full whitespace-nowrap transition-[background-color,color] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/40 ${
                   isActive
                     ? "shadow-md"
                     : "bg-slate-800/50 dark:bg-slate-800/50 bg-slate-200/50 text-slate-400 dark:text-slate-400 text-slate-600 hover:bg-slate-800/70 dark:hover:bg-slate-800/70 hover:bg-slate-300/70"
@@ -179,7 +179,7 @@ export function TechList({
                 type="button"
                 onClick={() => onTechClick?.(tech.name)}
                 disabled={!onTechClick}
-                className={`group flex flex-col items-center gap-2 transition-all ${
+                className={`group flex flex-col items-center gap-2 transition-opacity ${
                   onTechClick
                     ? "cursor-pointer active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/40 rounded-lg"
                     : ""

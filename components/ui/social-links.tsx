@@ -15,9 +15,9 @@ interface SocialLinksProps {
 }
 
 export function SocialLinks({
-  variant = "default",
-  className = "",
-}: SocialLinksProps) {
+                              variant = "default",
+                              className = "",
+                            }: SocialLinksProps) {
   const { track } = useUmami();
 
   const handleClick = (platform: string) => {
@@ -37,7 +37,7 @@ export function SocialLinks({
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => handleClick(link.name)}
-              className="group/icon inline-block rounded-full border border-transparent p-2.5 transition-all duration-300 hover:border-primary hover:bg-primary active:scale-95 active:duration-100"
+              className="group/icon inline-block rounded-full border border-transparent p-2.5 transition-[border-color,background-color] duration-300 hover:border-primary hover:bg-primary active:scale-95 active:duration-100"
               aria-label={link.name}
             >
               <Icon
@@ -63,12 +63,12 @@ export function SocialLinks({
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => handleClick(link.name)}
-            className="group relative inline-flex items-center gap-2.5 text-muted-foreground transition-all duration-300 hover:text-foreground active:scale-95 active:duration-100"
+            className="group relative inline-flex items-center gap-2.5 text-muted-foreground transition-colors duration-300 hover:text-foreground active:scale-95 active:duration-100"
           >
             <Icon className="h-5 w-5" aria-hidden="true" />
             <span className="relative text-base">
               {link.name}
-              <span className="absolute -bottom-1 left-0 h-px w-0 bg-primary transition-all duration-300 group-hover:w-full" />
+              <span className="absolute -bottom-1 left-0 h-px w-0 bg-primary transition-[width] duration-300 group-hover:w-full" />
             </span>
           </a>
         );

@@ -116,7 +116,7 @@ export function Header({ locale }: HeaderProps) {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 px-6 md:px-8 lg:px-12 xl:px-24 z-50 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 px-6 md:px-8 lg:px-12 xl:px-24 z-50 transition-[background-color,border-color,box-shadow] duration-300 ${
           isScrolled
             ? "bg-background/80 backdrop-blur-xl border-b border-border shadow-md dark:shadow-[0_0_24px_rgba(0,255,227,0.18)]"
             : "bg-transparent"
@@ -133,10 +133,10 @@ export function Header({ locale }: HeaderProps) {
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className="group relative inline-block whitespace-nowrap text-sm text-muted-foreground transition-all duration-200 hover:text-foreground active:scale-95 active:duration-100 lg:text-base"
+                  className="group relative inline-block whitespace-nowrap text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground active:scale-95 active:duration-100 lg:text-base"
                 >
                   {item.label}
-                  <span className="absolute -bottom-1 left-0 w-0 h-px bg-primary transition-all duration-300 group-hover:w-full" />
+                  <span className="absolute -bottom-1 left-0 w-0 h-px bg-primary transition-[width] duration-300 group-hover:w-full" />
                 </a>
               </li>
             ))}
@@ -170,7 +170,7 @@ export function Header({ locale }: HeaderProps) {
             <a
               href={`mailto:${CONTACT_EMAIL}`}
               onClick={() => track("cta_click", { location: "header" })}
-              className="relative flex items-center gap-2 px-3 py-2 lg:px-5 lg:py-2.5 rounded-lg bg-primary text-foreground dark:text-black text-sm lg:text-base font-medium overflow-hidden transition-all duration-300 shadow-[0_0_12px_rgba(0,0,0,0.15)] hover:shadow-[0_0_20px_rgba(0,0,0,0.25)] dark:shadow-[0_0_12px_rgba(0,255,227,0.08)] dark:hover:shadow-[0_0_20px_rgba(0,255,227,0.15)] hover:scale-[1.02] active:scale-95 active:duration-75 whitespace-nowrap"
+              className="relative flex items-center gap-2 px-3 py-2 lg:px-5 lg:py-2.5 rounded-lg bg-primary text-foreground dark:text-black text-sm lg:text-base font-medium overflow-hidden transition-[box-shadow,transform] duration-300 shadow-[0_0_12px_rgba(0,0,0,0.15)] hover:shadow-[0_0_20px_rgba(0,0,0,0.25)] dark:shadow-[0_0_12px_rgba(0,255,227,0.08)] dark:hover:shadow-[0_0_20px_rgba(0,255,227,0.15)] hover:scale-[1.02] active:scale-95 active:duration-75 whitespace-nowrap"
             >
               <span className="absolute inset-0 bg-white/10 opacity-0 hover:opacity-100 transition-opacity duration-300 rounded-lg" />
               {ui.getInTouch}
@@ -188,7 +188,7 @@ export function Header({ locale }: HeaderProps) {
           >
             <Menu
               aria-hidden="true"
-              className={`absolute w-5 h-5 transition-all duration-300 motion-reduce:transition-none ${
+              className={`absolute w-5 h-5 transition-[opacity,transform] duration-300 motion-reduce:transition-none ${
                 isMobileMenuOpen
                   ? "opacity-0 scale-75 -rotate-90"
                   : "opacity-100 scale-100 rotate-0"
@@ -196,7 +196,7 @@ export function Header({ locale }: HeaderProps) {
             />
             <X
               aria-hidden="true"
-              className={`absolute w-5 h-5 transition-all duration-300 motion-reduce:transition-none ${
+              className={`absolute w-5 h-5 transition-[opacity,transform] duration-300 motion-reduce:transition-none ${
                 isMobileMenuOpen
                   ? "opacity-100 scale-100 rotate-0"
                   : "opacity-0 scale-75 rotate-90"
@@ -222,7 +222,7 @@ export function Header({ locale }: HeaderProps) {
       >
         <nav className="flex h-full flex-col px-6 pb-6 pt-24">
           <div
-            className={`mx-auto flex w-full flex-1 flex-col transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+            className={`mx-auto flex w-full flex-1 flex-col transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
               isMobileMenuOpen
                 ? "opacity-100 translate-y-0"
                 : "opacity-0 -translate-y-3"
@@ -234,12 +234,12 @@ export function Header({ locale }: HeaderProps) {
                   <a
                     key={item.href}
                     href={item.href}
-                    className="group block rounded-lg px-2 py-3 text-2xl font-medium text-muted-foreground hover:text-foreground transition-all duration-200 active:scale-95 active:duration-100"
+                    className="group block rounded-lg px-2 py-3 text-2xl font-medium text-muted-foreground hover:text-foreground transition-colors duration-200 active:scale-95 active:duration-100"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     <span className="relative inline-block">
                       {item.label}
-                      <span className="absolute -bottom-1 left-0 h-px w-0 bg-primary transition-all duration-300 group-hover:w-full" />
+                      <span className="absolute -bottom-1 left-0 h-px w-0 bg-primary transition-[width] duration-300 group-hover:w-full" />
                     </span>
                   </a>
                 ))}
@@ -251,7 +251,7 @@ export function Header({ locale }: HeaderProps) {
                   setIsMobileMenuOpen(false);
                   track("cta_click", { location: "mobile_menu" });
                 }}
-                className="relative mx-auto mt-8 mb-8 flex w-fit items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-base font-medium text-foreground shadow-[0_0_12px_rgba(0,0,0,0.15)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_20px_rgba(0,0,0,0.25)] dark:text-black dark:shadow-[0_0_12px_rgba(0,255,227,0.08)] dark:hover:shadow-[0_0_20px_rgba(0,255,227,0.25)] active:scale-95 active:duration-75"
+                className="relative mx-auto mt-8 mb-8 flex w-fit items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-base font-medium text-foreground shadow-[0_0_12px_rgba(0,0,0,0.15)] transition-[box-shadow,transform] duration-300 hover:scale-[1.02] hover:shadow-[0_0_20px_rgba(0,0,0,0.25)] dark:text-black dark:shadow-[0_0_12px_rgba(0,255,227,0.08)] dark:hover:shadow-[0_0_20px_rgba(0,255,227,0.25)] active:scale-95 active:duration-75"
               >
                 {ui.getInTouch}
               </a>

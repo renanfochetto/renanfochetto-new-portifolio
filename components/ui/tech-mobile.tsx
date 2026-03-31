@@ -57,7 +57,7 @@ export function TechMobile() {
                   setActiveCategories((prev) => [...prev, category]);
                 }
               }}
-              className={`group relative px-4 py-2 rounded-xl border transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 ${
+              className={`group relative px-4 py-2 rounded-xl border transition-[border-color,background-color,box-shadow] duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 ${
                 isActive
                   ? "border-primary bg-card shadow-md"
                   : "border-border/50 bg-card/50 hover:border-border/80 hover:bg-card hover:shadow-sm"
@@ -65,7 +65,7 @@ export function TechMobile() {
             >
               <div className="flex items-center gap-2">
                 <span
-                  className="w-1.5 h-1.5 rounded-full transition-all"
+                  className="w-1.5 h-1.5 rounded-full transition-shadow"
                   style={{
                     backgroundColor: CATEGORY_COLORS[category],
                     boxShadow: isActive
@@ -112,7 +112,6 @@ export function TechMobile() {
                 name={tech.id}
                 className="h-12 w-12 opacity-90 transition-transform hover:scale-110 dark:invert"
               />
-
               <span className="text-xs text-center leading-tight font-medium text-foreground/70">
                 {tech.name}
               </span>

@@ -46,7 +46,7 @@ export function ProjectsSection({ locale }: ProjectsSectionProps) {
                 <button
                   type="button"
                   onClick={() => setShowAll(!showAll)}
-                  className="hidden md:inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-all duration-300 active:scale-95 active:duration-100"
+                  className="hidden md:inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors duration-300 active:scale-95 active:duration-100"
                   aria-expanded={showAll}
                 >
                   {showAll ? ui.showFeatured : ui.viewAll(PROJECTS.length)}
@@ -67,11 +67,11 @@ export function ProjectsSection({ locale }: ProjectsSectionProps) {
             {visibleProjects.map((project, index) => (
               <div key={project.id} className="group block relative">
                 <div
-                  className="absolute -bottom-0.4 left-4 right-4 h-0.5 bg-primary transition-all duration-500 opacity-0 scale-x-0 group-hover:opacity-100 group-hover:scale-x-100 group-focus-within:opacity-100 group-focus-within:scale-x-100"
+                  className="absolute -bottom-0.4 left-4 right-4 h-0.5 bg-primary transition-[opacity,transform] duration-500 opacity-0 scale-x-0 group-hover:opacity-100 group-hover:scale-x-100 group-focus-within:opacity-100 group-focus-within:scale-x-100"
                   style={{ transformOrigin: "left" }}
                   aria-hidden="true"
                 />
-                <div className="relative p-6 md:p-8 rounded-2xl border bg-card border-border transition-all duration-300 shadow-[0_0_14px_rgba(0,0,0,0.18)] hover:shadow-[0_0_22px_rgba(0,0,0,0.28)] dark:shadow-[0_0_14px_rgba(0,255,227,0.10)] dark:hover:shadow-[0_0_22px_rgba(0,255,227,0.17)] group-hover:border-primary/40 group-focus-within:border-primary/40 dark:group-hover:border-[rgba(0,255,227,0.4)] dark:group-focus-within:border-[rgba(0,255,227,0.4)]">
+                <div className="relative p-6 md:p-8 rounded-2xl border bg-card border-border transition-[border-color,box-shadow] duration-300 shadow-[0_0_14px_rgba(0,0,0,0.18)] hover:shadow-[0_0_22px_rgba(0,0,0,0.28)] dark:shadow-[0_0_14px_rgba(0,255,227,0.10)] dark:hover:shadow-[0_0_22px_rgba(0,255,227,0.17)] group-hover:border-primary/40 group-focus-within:border-primary/40 dark:group-hover:border-[rgba(0,255,227,0.4)] dark:group-focus-within:border-[rgba(0,255,227,0.4)]">
                   <span
                     className="absolute top-6 right-6 md:top-8 md:right-8 font-mono text-xs text-muted-foreground transition-colors duration-300 group-hover:text-primary group-focus-within:text-primary"
                     aria-hidden="true"
@@ -116,7 +116,7 @@ export function ProjectsSection({ locale }: ProjectsSectionProps) {
                           href={project.links.github}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group/icon inline-block p-3 rounded-full border bg-secondary/50 border-border transition-all duration-300 hover:bg-primary hover:border-primary active:scale-95 active:duration-100 group-hover:bg-secondary group-focus-within:bg-secondary"
+                          className="group/icon inline-block p-3 rounded-full border bg-secondary/50 border-border transition-[background-color,border-color] duration-300 hover:bg-primary hover:border-primary active:scale-95 active:duration-100 group-hover:bg-secondary group-focus-within:bg-secondary"
                           onClick={(e) => {
                             e.stopPropagation();
                             track('project_github_click', { project: project.title });
@@ -138,7 +138,7 @@ export function ProjectsSection({ locale }: ProjectsSectionProps) {
                             e.stopPropagation();
                             track('project_demo_click', { project: project.title });
                           }}
-                          className="group/icon inline-block p-3 rounded-full border bg-secondary/50 border-border transition-all duration-300 hover:bg-primary hover:border-primary active:scale-95 active:duration-100 group-hover:bg-primary group-hover:border-primary group-focus-within:bg-primary group-focus-within:border-primary"
+                          className="group/icon inline-block p-3 rounded-full border bg-secondary/50 border-border transition-[background-color,border-color] duration-300 hover:bg-primary hover:border-primary active:scale-95 active:duration-100 group-hover:bg-primary group-hover:border-primary group-focus-within:bg-primary group-focus-within:border-primary"
                           aria-label={`Visit ${project.title} website`}
                         >
                           <ExternalLink
@@ -160,7 +160,7 @@ export function ProjectsSection({ locale }: ProjectsSectionProps) {
             <button
               type="button"
               onClick={() => setShowAll(!showAll)}
-              className="md:hidden inline-flex items-center justify-center gap-2 mt-8 py-3 w-full text-sm font-medium text-muted-foreground hover:text-foreground transition-all duration-300 active:scale-95 active:duration-100"
+              className="md:hidden inline-flex items-center justify-center gap-2 mt-8 py-3 w-full text-sm font-medium text-muted-foreground hover:text-foreground transition-colors duration-300 active:scale-95 active:duration-100"
               aria-expanded={showAll}
             >
               {showAll ? ui.showFeatured : ui.viewAll(PROJECTS.length)}

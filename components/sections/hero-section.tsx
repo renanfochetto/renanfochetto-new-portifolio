@@ -108,13 +108,13 @@ export function HeroSection({locale}: HeroSectionProps) {
         <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-4 sm:gap-6">
           <EmailLink
             email={CONTACT_EMAIL}
-            className="group inline-flex items-center gap-2.5 text-muted-foreground hover:text-foreground transition-all duration-200 relative active:scale-95 active:duration-100"
+            className="group inline-flex items-center gap-2.5 text-muted-foreground hover:text-foreground transition-colors duration-200 relative active:scale-95 active:duration-100"
           >
             <Mail className="w-5 h-5" aria-hidden="true"/>
             <span className="text-sm sm:text-base font-mono relative">
               {CONTACT_EMAIL}
               <span
-                className="absolute -bottom-1 left-0 w-0 h-px bg-primary group-hover:w-full transition-all duration-300"/>
+                className="absolute -bottom-1 left-0 w-0 h-px bg-primary group-hover:w-full transition-[width] duration-300"/>
             </span>
           </EmailLink>
 
@@ -129,7 +129,7 @@ export function HeroSection({locale}: HeroSectionProps) {
 
       <a
         href="#tech"
-        className="group inline-block absolute bottom-6 md:bottom-8 left-1/2 -translate-x-1/2 z-10 active:scale-95 transition-all duration-300"
+        className="group inline-block absolute bottom-6 md:bottom-8 left-1/2 -translate-x-1/2 z-10 active:scale-95 transition-transform duration-300"
         aria-label={a11y.scrollToNextSection}
       >
         <div className="flex flex-col items-center gap-2">

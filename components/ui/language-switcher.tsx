@@ -80,7 +80,7 @@ function DesktopSwitcher({ currentLocale }: { currentLocale: Locale }) {
       <div
         role="listbox"
         aria-label="Language options"
-        className={`absolute right-0 top-full mt-2 min-w-32 rounded-md border border-border/60 bg-card/90 p-1 backdrop-blur-sm shadow-[0_4px_12px_rgba(0,0,0,0.1)] dark:shadow-[0_0_10px_rgba(0,255,227,0.08)] transition-all duration-200 origin-top-right ${
+        className={`absolute right-0 top-full mt-2 min-w-32 rounded-md border border-border/60 bg-card/90 p-1 backdrop-blur-sm shadow-[0_4px_12px_rgba(0,0,0,0.1)] dark:shadow-[0_0_10px_rgba(0,255,227,0.08)] transition-[opacity,transform] duration-200 origin-top-right ${
           isOpen
             ? "opacity-100 scale-100 pointer-events-auto"
             : "opacity-0 scale-95 pointer-events-none"
@@ -96,8 +96,8 @@ function DesktopSwitcher({ currentLocale }: { currentLocale: Locale }) {
               onClick={() => {
                 setIsOpen(false);
                 track('language_change', { from: currentLocale, to: locale });
-            }}
-              className={`flex w-full items-center rounded-[8px] px-2 py-1 text-sm font-medium transition-all duration-200 active:scale-95 ${
+              }}
+              className={`flex w-full items-center rounded-[8px] px-2 py-1 text-sm font-medium transition-colors duration-200 active:scale-95 ${
                 isActive
                   ? "bg-primary text-black"
                   : "text-foreground/70 hover:bg-secondary hover:text-foreground"
@@ -126,7 +126,7 @@ function MobileSwitcher({ currentLocale }: { currentLocale: Locale }) {
         : "translate-x-[200%]";
 
   return (
-    <div className="w-full max-w-[320px] rounded-lg border border-border/60 p-1.5 shadow-[0_0_10px_rgba(0,0,0,0.12)] transition-all duration-300 hover:shadow-[0_0_16px_rgba(0,0,0,0.18)] dark:shadow-[0_0_10px_rgba(0,255,227,0.07)] dark:hover:shadow-[0_0_16px_rgba(0,255,227,0.18)]">
+    <div className="w-full max-w-[320px] rounded-lg border border-border/60 p-1.5 shadow-[0_0_10px_rgba(0,0,0,0.12)] transition-shadow duration-300 hover:shadow-[0_0_16px_rgba(0,0,0,0.18)] dark:shadow-[0_0_10px_rgba(0,255,227,0.07)] dark:hover:shadow-[0_0_16px_rgba(0,255,227,0.18)]">
       <div className="relative grid grid-cols-3 gap-1">
         <span
           aria-hidden="true"
@@ -140,7 +140,7 @@ function MobileSwitcher({ currentLocale }: { currentLocale: Locale }) {
               key={locale}
               href={`/${locale}`}
               onClick={() => track('language_change', { from: currentLocale, to: locale })}
-              className={`relative z-10 inline-flex items-center justify-center rounded-md px-2.5 py-2 text-center text-sm leading-none font-semibold whitespace-nowrap transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95 ${
+              className={`relative z-10 inline-flex items-center justify-center rounded-md px-2.5 py-2 text-center text-sm leading-none font-semibold whitespace-nowrap transition-[transform,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95 ${
                 isActive
                   ? "text-black [text-shadow:none]"
                   : "text-foreground/70 hover:-translate-y-0.5 hover:text-foreground"

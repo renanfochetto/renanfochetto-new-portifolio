@@ -29,7 +29,7 @@ export function BrandLogo({
     <>
       {showSymbol && (
         <span
-          className={`${symbolSizes[size]} font-mono text-primary font-semibold tracking-tighter transition-all ${
+          className={`${symbolSizes[size]} font-mono text-primary font-semibold tracking-tighter transition-transform ${
             asLink ? "group-hover:scale-110" : ""
           }`}
           aria-hidden="true"

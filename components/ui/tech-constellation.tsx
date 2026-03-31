@@ -68,8 +68,8 @@ export function TechConstellation({
   const starParticlesRef = useRef<Star[]>([]);
   const animationRef = useRef<number | null>(null);
   const lastProcessedRequestIdRef = useRef<number>(-1);
-  const isVisibleRef = useRef(true); // ← NOVO
-  const containerObserverRef = useRef<IntersectionObserver | null>(null); // ← NOVO
+  const isVisibleRef = useRef(true);
+  const containerObserverRef = useRef<IntersectionObserver | null>(null);
   const { track } = useUmami();
 
   const SPACE_LABEL_RGB = "255,255,255";
@@ -416,7 +416,6 @@ export function TechConstellation({
     return () => window.removeEventListener("resize", handleResize);
   }, [initializePositions]);
 
-  // ← NOVO: Intersection Observer - pausa quando fora do viewport
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
@@ -457,7 +456,6 @@ export function TechConstellation({
     };
   }, [draw, dimensions]);
 
-  // ← ATUALIZADO: Verifica isVisibleRef antes de reiniciar
   useEffect(() => {
     const handleVisibilityChange = () => {
       if (document.hidden) {
@@ -473,7 +471,6 @@ export function TechConstellation({
     };
 
     document.addEventListener("visibilitychange", handleVisibilityChange);
-
     return () => {
       document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
@@ -604,14 +601,14 @@ export function TechConstellation({
                 aria-pressed={isActive}
                 aria-label={`Filter by ${CATEGORY_LABELS[category as TechCategory]}`}
                 className={`
-                  inline-flex items-center gap-1.5 px-2 py-1 rounded-lg transition-all duration-300 cursor-pointer
+                  inline-flex items-center gap-1.5 px-2 py-1 rounded-lg transition-opacity duration-300 cursor-pointer
                   active:scale-95 active:duration-100
                   max-[900px]:gap-1 max-[900px]:px-1.5 max-[900px]:py-0.5 max-[900px]:rounded-md
                   ${shouldHighlight ? "opacity-100" : "opacity-30 hover:opacity-60"}
                 `}
               >
                 <div
-                  className={`w-3 h-3 rounded-full transition-all duration-300 max-[900px]:w-2.5 max-[900px]:h-2.5 ${
+                  className={`w-3 h-3 rounded-full transition-[transform,box-shadow] duration-300 max-[900px]:w-2.5 max-[900px]:h-2.5 ${
                     shouldHighlight ? "scale-110 shadow-lg" : "scale-100"
                   }`}
                   style={{

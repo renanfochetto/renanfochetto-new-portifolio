@@ -86,7 +86,7 @@ export function Reveal({
   return (
     <Component
       ref={ref as React.Ref<any>}
-      className={`transition-all ${states.initial} ${
+      className={`transition-[opacity,transform] ${states.initial} ${
         isVisible ? states.visible : ""
       } ${className}`}
       style={{

@@ -11,7 +11,7 @@ export function ProjectTag({ variant, children, className }: ProjectTagProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full font-mono transition-all duration-200",
+        "inline-flex items-center rounded-full font-mono transition-[transform,background-color] duration-200",
         variant === "featured" && [
           "px-1.5 py-0.5 text-[10px] uppercase tracking-wider",
           "border border-border/50 text-muted-foreground",
