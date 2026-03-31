@@ -38,7 +38,7 @@ export const METADATA = {
   es: {
     title: "Renan Fochetto | Desarrollador Front-End",
     description:
-      "Desarrollador Front-End especializado en crear experiencias digitais intuitivas y envolventes con código limpio, confiable y eficiente.",
+      "Desarrollador Front-End especializado en crear experiencias digitales intuitivas y envolventes con código limpio, confiable y eficiente.",
     keywords: [
       "front-end",
       "desarrollador",
@@ -52,7 +52,7 @@ export const METADATA = {
 } as const;
 
 // ============================================
-// ERROR PAGES (NEW!)
+// ERROR PAGES
 // ============================================
 
 export const ERROR_CONTENT = {
@@ -273,8 +273,8 @@ export const HERO_CONTENT = {
     name: "Renan Fochetto",
     title: "Desenvolvedor Front-End",
     description:
-      "Crio interfaces para aplicações web e mobile, sempre focando em",
-    keywords: ["desempenho", "acessibilidade", "usabilidade"],
+      "Projeto, construo e evoluo interfaces para aplicações web e mobile, com foco em",
+    keywords: ["desempenho", "acessibilidade", "qualidade"],
   },
   en: {
     greeting: "Hi, I'm",
@@ -289,8 +289,8 @@ export const HERO_CONTENT = {
     name: "Renan Fochetto",
     title: "Desarrollador Front-End",
     description:
-      "Creo interfaces para aplicaciones web y móviles, siempre enfocándome en",
-    keywords: ["rendimiento", "accesibilidad", "usabilidad"],
+      "Diseño, construyo y mejoro interfaces para aplicaciones web y móviles, enfocándome en",
+    keywords: ["rendimiento", "accesibilidad", "calidad"],
   },
 } as const;
 
@@ -369,7 +369,7 @@ export const CONTACT_CONTENT = {
     title: "Vamos construir algo",
     titleHighlight: "incrível juntos",
     subtitle:
-      "Estou sempre aberto para discutir novos projetos, ideias criativas ou oportunidades de fazer parte da sua visão.",
+      "Estou sempre disponível para conversar sobre novos projetos, ideias criativas ou oportunidades de trabalho.",
     email: {
       label: "Email",
       address: "self@renanfochetto.dev",
@@ -389,7 +389,7 @@ export const CONTACT_CONTENT = {
     title: "Let's build something",
     titleHighlight: "great together",
     subtitle:
-      "I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.",
+      "I'm always open to new projects, creative ideas, or work opportunities — feel free to reach out.",
     email: {
       label: "Email",
       address: "self@renanfochetto.dev",
@@ -409,7 +409,7 @@ export const CONTACT_CONTENT = {
     title: "Construyamos algo",
     titleHighlight: "increíble juntos",
     subtitle:
-      "Siempre estoy abierto a discutir nuevos proyectos, ideas creativas u oportunidades para ser parte de tu visión.",
+      "Siempre estoy disponible para hablar sobre nuevos proyectos, ideas creativas u oportunidades laborales.",
     email: {
       label: "Email",
       address: "self@renanfochetto.dev",
@@ -457,7 +457,7 @@ export const PROJECT_DESCRIPTIONS = {
     tratotech:
       "Comenzó como un proyecto de aprendizaje de Redux, evolucionó en una plataforma de e-commerce lista para producción. Demuestra patrones modernos de gestión de estado en un contexto real de compras.",
     aluroni:
-      "Desafío de rendimiento convertido en showcase de optimización. Cada interacción—desde búsqueda hasta filtro—demuestra las mejores prácticas de React: memoización, lazy loading y optimización de renderizado trabajando en armonía.",
+      "Desafío de rendimiento convertido en showcase de optimización. Cada interacción—desde búsqueda hasta filtro—demuestra las mejores prácticas de React: memoización, lazy loading y optimización de renderizado trabajando en conjunto.",
     organo:
       "Lo que comenzó como una herramienta de visualización de equipos se convirtió en una clase magistral de diseño de componentes React. Arquitectura limpia donde cada componente es reutilizable y cada transición de estado es predecible.",
   },
@@ -531,7 +531,7 @@ export const TECH_LEVELS_LABELS = {
 
 export const getLocaleContent = (locale: Locale = "en") => ({
   metadata: METADATA[locale],
-  errors: ERROR_CONTENT[locale],  // ✅ NOVO!
+  errors: ERROR_CONTENT[locale],
   ui: UI_LABELS[locale],
   nav: NAV_LABELS[locale],
   social: SOCIAL_LABELS[locale],
