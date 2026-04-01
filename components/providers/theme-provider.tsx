@@ -8,12 +8,13 @@ import React, {
   useCallback,
 } from "react";
 
-type Theme = "light" | "dark";
+type Theme = "light" | "dark" | "system";
+type ThemeMode = "light" | "dark";
 
 interface ThemeContextValue {
   theme: Theme;
   setTheme: (theme: Theme) => void;
-  resolvedTheme: Theme;
+  resolvedTheme: ThemeMode;
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
@@ -26,6 +27,16 @@ export function useTheme() {
   return useContext(ThemeContext);
 }
 
+export function getSystemTheme() {
+  if (typeof window === "undefined") return "dark";
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+export function resolveDefaultTheme(theme: Theme) {
+  if (theme === "system") return getSystemTheme();
+  return theme;
+}
+
 interface ThemeProviderProps {
   children: React.ReactNode;
   defaultTheme?: Theme;
@@ -34,17 +45,17 @@ interface ThemeProviderProps {
 
 export function ThemeProvider({
   children,
-  defaultTheme = "dark",
+  defaultTheme = "system",
   storageKey = "rf-theme",
 }: ThemeProviderProps) {
-  const [theme, setThemeState] = useState<Theme>(() => {
-    if (typeof window === "undefined") return defaultTheme;
+  const [theme, setThemeState] = useState<ThemeMode>(() => {
+    if (typeof window === "undefined") return resolveDefaultTheme(defaultTheme);
 
     try {
       const stored = localStorage.getItem(storageKey) as Theme | null;
-      return stored === "light" || stored === "dark" ? stored : defaultTheme;
+      return stored === "light" || stored === "dark" ? stored : resolveDefaultTheme(defaultTheme);
     } catch {
-      return defaultTheme;
+      return resolveDefaultTheme(defaultTheme);
     }
   });
 
@@ -54,18 +65,24 @@ export function ThemeProvider({
 
   const setTheme = useCallback(
     (newTheme: Theme) => {
-      setThemeState(newTheme);
+      const resolved = resolveDefaultTheme(newTheme);
+      setThemeState(resolved);
       try {
         localStorage.setItem(storageKey, newTheme);
-      } catch {}
-      document.documentElement.classList.toggle("dark", newTheme === "dark");
+      } catch {
+      }
+      document.documentElement.classList.toggle("dark", resolved === "dark");
     },
     [storageKey]
   );
 
   return (
     <ThemeContext.Provider
-      value={{ theme, setTheme, resolvedTheme: theme }}
+      value={{
+        theme: theme,
+        setTheme: setTheme,
+        resolvedTheme: resolveDefaultTheme(theme) as ThemeMode
+    }}
     >
       {children}
     </ThemeContext.Provider>

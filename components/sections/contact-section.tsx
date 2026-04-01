@@ -1,5 +1,5 @@
 import { getLocaleContent, type Locale } from "@/lib/i18n";
-import { ContactContent } from "@/components/sections/contact-content";
+import { ContactContent } from "@/components/content/contact-content";
 
 type ContactSectionProps = {
   locale: Locale;

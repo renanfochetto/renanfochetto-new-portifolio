@@ -55,7 +55,7 @@ export function HeroSection({locale}: HeroSectionProps) {
               linear-gradient(90deg, rgba(0, 255, 227, 0.1) 1px, transparent 1px)
             `,
             backgroundSize: "36px 36px",
-            opacity: 0.28 * gridOpacity,
+            opacity: 0.30 * gridOpacity,
             transition: "opacity 120ms linear",
           }}
           aria-hidden="true"

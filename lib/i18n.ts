@@ -18,6 +18,8 @@ export const METADATA = {
       "typescript",
       "next.js",
       "tailwind",
+      "javascript",
+      "developer",
     ] as string[],
     author: "Renan Fochetto",
   },
