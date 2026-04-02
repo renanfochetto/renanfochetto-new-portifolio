@@ -10,6 +10,8 @@ const nextConfig = {
     unoptimized: false,
   },
 
+  output: 'standalone',
+
   async headers() {
     return [
       {
