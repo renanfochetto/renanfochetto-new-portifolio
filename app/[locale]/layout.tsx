@@ -25,6 +25,12 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
 
   const content = getLocaleContent(locale as Locale);
 
+  const ogLocales = {
+    "pt": "pt_BR",
+    "en": "en_US",
+    "es": "es",
+  }
+
   return {
     title: {
       default: content.metadata.title,
@@ -39,10 +45,11 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
     description: content.metadata.description,
     keywords: content.metadata.keywords,
     alternates: {
-      canonical: `/${locale}`,
+      canonical: `${SITE_URL}/${locale}`,
       languages: {
-        "pt-BR": "/pt",
-        "en-US": "/en",
+        "pt-BR": `${SITE_URL}/pt`,
+        "en-US": `${SITE_URL}/en`,
+        "es": `${SITE_URL}/es`,
       },
     },
 
@@ -52,7 +59,7 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
       url: `${SITE_URL}/${locale}`,
       siteName: "Renan Fochetto",
       type: "website",
-      locale: locale === "pt" ? "pt_BR" : "en_US",
+      locale: ogLocales[locale as Locale],
     },
 
     twitter: {
