@@ -1,11 +1,12 @@
 "use client";
 
-import React, {
+import {
   createContext,
   useContext,
   useEffect,
   useState,
   useCallback,
+  type ReactNode,
 } from "react";
 
 type Theme = "light" | "dark" | "system";
@@ -38,7 +39,7 @@ export function resolveDefaultTheme(theme: Theme) {
 }
 
 interface ThemeProviderProps {
-  children: React.ReactNode;
+  children: ReactNode;
   defaultTheme?: Theme;
   storageKey?: string;
 }
@@ -70,6 +71,7 @@ export function ThemeProvider({
       try {
         localStorage.setItem(storageKey, newTheme);
       } catch {
+        // Ignore storage write failures (private mode, blocked storage, etc.)
       }
       document.documentElement.classList.toggle("dark", resolved === "dark");
     },
@@ -79,10 +81,10 @@ export function ThemeProvider({
   return (
     <ThemeContext.Provider
       value={{
-        theme: theme,
-        setTheme: setTheme,
-        resolvedTheme: resolveDefaultTheme(theme) as ThemeMode
-    }}
+        theme,
+        setTheme,
+        resolvedTheme: resolveDefaultTheme(theme) as ThemeMode,
+      }}
     >
       {children}
     </ThemeContext.Provider>

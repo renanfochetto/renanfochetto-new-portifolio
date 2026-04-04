@@ -2,7 +2,6 @@
 
 import { getLocaleContent, type Locale } from "@/lib/i18n";
 
-// TODO i18n: Substituir por useLocale() hook
 const CURRENT_LOCALE: Locale = "en";
 
 export function SkipLink() {

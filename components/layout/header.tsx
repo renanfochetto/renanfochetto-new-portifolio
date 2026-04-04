@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import { useTheme } from "@/components/providers/theme-provider";
 import { Menu, X, Sun, Moon } from "@/lib/icons";
 import { BrandLogo } from "@/components/ui/brand-logo";
@@ -16,11 +16,18 @@ type HeaderProps = {
 export function Header({ locale }: HeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
   const { resolvedTheme, setTheme } = useTheme();
   const { track } = useUmami();
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const mobileDialogRef = useRef<HTMLDivElement | null>(null);
+
+  // Keep initial server/client markup identical; enable theme-specific UI only after hydration.
+  const isHydrated = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
+  const isDarkTheme = isHydrated ? resolvedTheme === "dark" : null;
 
   const content = getLocaleContent(locale);
   const { ui, a11y } = content;
@@ -31,7 +38,6 @@ export function Header({ locale }: HeaderProps) {
   ] as const;
 
   useEffect(() => {
-    setMounted(true);
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
 
     window.addEventListener("scroll", handleScroll);
@@ -124,8 +130,8 @@ export function Header({ locale }: HeaderProps) {
       >
         <nav className="max-w-6xl mx-auto h-20 flex items-center justify-between gap-4">
           <div className="flex-shrink-0">
-            <BrandLogo asLink size="md" className="lg:hidden" />
-            <BrandLogo asLink size="xl" className="hidden lg:block" />
+            <BrandLogo asLink size="md" symbolGap="normal" className="lg:hidden" />
+            <BrandLogo asLink size="xl" symbolGap="normal" className="hidden lg:block" />
           </div>
 
           <ul className="header-desktop-only items-center gap-6 lg:gap-8">
@@ -145,27 +151,27 @@ export function Header({ locale }: HeaderProps) {
           <div className="header-desktop-only items-center gap-3 lg:gap-4 flex-shrink-0">
             <LanguageSwitcher currentLocale={locale} variant="desktop" />
 
-            {mounted && (
-              <button
-                type="button"
-                onClick={() =>
-                  setTheme(resolvedTheme === "dark" ? "light" : "dark")
-                }
-                className="group p-2 lg:p-2.5 rounded-lg cursor-pointer text-muted-foreground transition-colors duration-300 hover:text-primary active:scale-95"
-                aria-label={
-                  resolvedTheme === "dark"
+            <button
+              type="button"
+              onClick={() =>
+                setTheme(resolvedTheme === "dark" ? "light" : "dark")
+              }
+              className="group p-2 lg:p-2.5 rounded-lg cursor-pointer text-muted-foreground transition-colors duration-300 hover:text-primary active:scale-95"
+              aria-label={
+                isDarkTheme === null
+                  ? ui.toggleTheme
+                  : isDarkTheme
                     ? ui.switchToLight
                     : ui.switchToDark
-                }
-                aria-pressed={resolvedTheme === "dark"}
-              >
-                {resolvedTheme === "dark" ? (
-                  <Sun className="w-4 h-4 lg:w-5 lg:h-5 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" />
-                ) : (
-                  <Moon className="w-4 h-4 lg:w-5 lg:h-5 transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110" />
-                )}
-              </button>
-            )}
+              }
+              aria-pressed={isDarkTheme ?? undefined}
+            >
+              {isDarkTheme ? (
+                <Sun className="w-4 h-4 lg:w-5 lg:h-5 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" />
+              ) : (
+                <Moon className="w-4 h-4 lg:w-5 lg:h-5 transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110" />
+              )}
+            </button>
 
             <a
               href={`mailto:${CONTACT_EMAIL}`}
@@ -259,33 +265,33 @@ export function Header({ locale }: HeaderProps) {
 
             <div className="w-full border-t border-border/70 pt-8 pb-16 mt-auto">
               <div className="flex flex-col items-center gap-6">
-                {mounted && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setTheme(resolvedTheme === "dark" ? "light" : "dark")
-                    }
-                    className="group inline-flex w-full items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors duration-300 hover:text-primary active:scale-95"
-                    aria-label={
-                      resolvedTheme === "dark"
+                <button
+                  type="button"
+                  onClick={() =>
+                    setTheme(resolvedTheme === "dark" ? "light" : "dark")
+                  }
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors duration-300 hover:text-primary active:scale-95"
+                  aria-label={
+                    isDarkTheme === null
+                      ? ui.toggleTheme
+                      : isDarkTheme
                         ? ui.switchToLight
                         : ui.switchToDark
-                    }
-                    aria-pressed={resolvedTheme === "dark"}
-                  >
-                    {resolvedTheme === "dark" ? (
-                      <>
-                        <Sun className="h-5 w-5 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" />
-                        {ui.lightMode}
-                      </>
-                    ) : (
-                      <>
-                        <Moon className="h-5 w-5 transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110" />
-                        {ui.darkMode}
-                      </>
-                    )}
-                  </button>
-                )}
+                  }
+                  aria-pressed={isDarkTheme ?? undefined}
+                >
+                  {isDarkTheme ? (
+                    <>
+                      <Sun className="h-5 w-5 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" />
+                      {ui.lightMode}
+                    </>
+                  ) : (
+                    <>
+                      <Moon className="h-5 w-5 transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110" />
+                      {isDarkTheme === null ? ui.toggleTheme : ui.darkMode}
+                    </>
+                  )}
+                </button>
 
                 <LanguageSwitcher currentLocale={locale} variant="mobile" />
               </div>

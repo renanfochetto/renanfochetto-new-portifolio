@@ -3,14 +3,16 @@ interface BrandLogoProps {
   showSymbol?: boolean;
   size?: "sm" | "md" | "lg" | "xl";
   asLink?: boolean;
+  symbolGap?: "none" | "tight" | "normal";
 }
 
 export function BrandLogo({
-                            className = "",
-                            showSymbol = true,
-                            size = "sm",
-                            asLink = false,
-                          }: BrandLogoProps) {
+  className = "",
+  showSymbol = true,
+  size = "sm",
+  asLink = false,
+  symbolGap = "normal",
+}: BrandLogoProps) {
   const sizeClasses = {
     sm: "text-sm",
     md: "text-base",
@@ -18,18 +20,17 @@ export function BrandLogo({
     xl: "text-xl",
   };
 
-  const symbolSizes = {
-    sm: "text-sm",
-    md: "text-base",
-    lg: "text-lg",
-    xl: "text-xl",
+  const symbolMarginClasses = {
+    none: "mr-0",
+    tight: "mr-1",
+    normal: "mr-2",
   };
 
   const content = (
     <>
       {showSymbol && (
         <span
-          className={`${symbolSizes[size]} font-mono text-primary font-semibold tracking-tighter transition-transform ${
+          className={`${sizeClasses[size]} font-mono text-primary font-semibold tracking-tighter transition-transform ${symbolMarginClasses[symbolGap]} ${
             asLink ? "group-hover:scale-110" : ""
           }`}
           aria-hidden="true"
@@ -43,11 +44,13 @@ export function BrandLogo({
     </>
   );
 
+  const baseClasses = `flex items-center`;
+
   if (asLink) {
     return (
       <a
         href="#hero"
-        className={`flex items-center gap-2 group cursor-pointer transition-transform active:scale-[0.97] ${className}`}
+        className={`${baseClasses} group cursor-pointer transition-transform active:scale-[0.97] ${className}`}
         aria-label="Renan Fochetto - Go to top"
       >
         {content}
@@ -55,5 +58,9 @@ export function BrandLogo({
     );
   }
 
-  return <div className={`flex items-center gap-2 ${className}`}>{content}</div>;
+  return (
+    <div className={`${baseClasses} ${className}`}>
+      {content}
+    </div>
+  );
 }

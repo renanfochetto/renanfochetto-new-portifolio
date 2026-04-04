@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { ArrowRight, ChevronRight } from "@/lib/icons";
@@ -12,33 +13,27 @@ type Props = {
   reset: () => void;
 };
 
+const SUPPORTED_LOCALES: readonly Locale[] = ["pt", "en", "es"];
+
+function resolveLocaleFromPathname(pathname: string): Locale {
+  const localeFromPath = pathname.split("/").filter(Boolean)[0] as Locale;
+  return SUPPORTED_LOCALES.includes(localeFromPath) ? localeFromPath : "en";
+}
+
 export default function LocaleError({ error, reset }: Props) {
-  const [locale, setLocale] = useState<Locale>("en");
-  const [content, setContent] = useState<ReturnType<typeof getLocaleContent>["errors"]["error"]>();
+  const pathname = usePathname();
+  const locale = useMemo(
+    () => resolveLocaleFromPathname(pathname ?? ""),
+    [pathname]
+  );
+  const content = getLocaleContent(locale).errors.error;
 
   useEffect(() => {
     console.error("Error caught by error boundary:", error);
-
-    if (typeof window === "undefined") return;
-
-    const pathname = window.location.pathname;
-    const segments = pathname.split("/").filter(Boolean);
-    const localeFromPath = segments[0] as Locale;
-
-    const validLocale =
-      localeFromPath === "pt" || localeFromPath === "en" || localeFromPath === "es"
-        ? localeFromPath
-        : "en";
-
-    setLocale(validLocale);
-    setContent(getLocaleContent(validLocale).errors.error);
   }, [error]);
-
-  if (!content) return null;
 
   return (
     <div className="relative min-h-screen bg-background overflow-hidden flex items-center justify-center px-6 py-12">
-      {/* Animated Background Elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[150px] animate-pulse" />
 

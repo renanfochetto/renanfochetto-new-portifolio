@@ -1,40 +1,27 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useMemo } from "react";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { ArrowRight, ChevronRight } from "@/lib/icons";
-import { useEffect, useState } from "react";
 import { type Locale } from "@/config/i18n-config";
 import { getLocaleContent } from "@/lib/i18n";
 
+const SUPPORTED_LOCALES: readonly Locale[] = ["pt", "en", "es"];
+
+function resolveLocaleFromPathname(pathname: string): Locale {
+  const localeFromPath = pathname.split("/").filter(Boolean)[0] as Locale;
+  return SUPPORTED_LOCALES.includes(localeFromPath) ? localeFromPath : "en";
+}
+
 export default function LocaleNotFound() {
-  const [locale, setLocale] = useState<Locale>("en");
-  const [content, setContent] = useState<ReturnType<typeof getLocaleContent>["errors"]["notFound"]>();
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-
-    const pathname = window.location.pathname;
-    console.log("🔍 URL atual:", pathname);
-
-    const segments = pathname.split("/").filter(Boolean);
-    console.log("📦 Segmentos:", segments);
-
-    const localeFromPath = segments[0] as Locale;
-    console.log("🌍 Locale detectado:", localeFromPath);
-
-    const validLocale =
-      localeFromPath === "pt" || localeFromPath === "en" || localeFromPath === "es"
-        ? localeFromPath
-        : "en";
-
-    console.log("✅ Locale validado:", validLocale);
-
-    setLocale(validLocale);
-    setContent(getLocaleContent(validLocale).errors.notFound);
-  }, []);
-
-  if (!content) return null;
+  const pathname = usePathname();
+  const locale = useMemo(
+    () => resolveLocaleFromPathname(pathname ?? ""),
+    [pathname]
+  );
+  const content = getLocaleContent(locale).errors.notFound;
 
   return (
     <div className="relative min-h-screen bg-background overflow-hidden flex items-center justify-center px-6 py-12">

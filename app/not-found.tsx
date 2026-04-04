@@ -18,7 +18,6 @@ export default function RootNotFound() {
 
   return (
     <div className="relative min-h-screen bg-background overflow-hidden flex items-center justify-center px-6 py-12">
-      {/* Animated Background Elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[150px] animate-pulse" />
 

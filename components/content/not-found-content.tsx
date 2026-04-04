@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useMemo } from "react";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { ArrowRight, ChevronRight } from "@/lib/icons";
-import { useEffect, useState } from "react";
 import { type Locale } from "@/config/i18n-config";
 
 const CONTENT = {
@@ -33,21 +34,19 @@ const CONTENT = {
   },
 };
 
+const SUPPORTED_LOCALES: readonly Locale[] = ["pt", "en", "es"];
+
+function resolveLocaleFromPathname(pathname: string): Locale {
+  const localeFromPath = pathname.split("/").filter(Boolean)[0] as Locale;
+  return SUPPORTED_LOCALES.includes(localeFromPath) ? localeFromPath : "en";
+}
+
 export function NotFoundContent() {
-  const [locale, setLocale] = useState<Locale>("en");
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-
-    const pathname = window.location.pathname;
-    const segments = pathname.split("/").filter(Boolean);
-    const localeFromPath = segments[0] as Locale;
-
-    if (localeFromPath && (localeFromPath === "pt" || localeFromPath === "en" || localeFromPath === "es")) {
-      setLocale(localeFromPath);
-    }
-  }, []);
-
+  const pathname = usePathname();
+  const locale = useMemo(
+    () => resolveLocaleFromPathname(pathname ?? ""),
+    [pathname]
+  );
   const content = CONTENT[locale];
 
   return (

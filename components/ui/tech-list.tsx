@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { TechIcon } from "@/components/ui/tech-icon";
 import {
   TECH_CONFIG,
@@ -16,10 +16,10 @@ export interface TechListProps {
 }
 
 export function TechList({
-                           className = "",
-                           onTechClick,
-                           selectedTechNames = [],
-                         }: TechListProps) {
+  className = "",
+  onTechClick,
+  selectedTechNames = [],
+}: TechListProps) {
   const [activeCategories, setActiveCategories] = useState<TechCategory[]>([]);
 
   const techByCategory = TECH_CONFIG.reduce(
@@ -46,7 +46,7 @@ export function TechList({
   ];
 
   return (
-    <div className={`${className}`}>
+    <div className={className}>
       <div className="hidden md:block md:columns-2 lg:columns-3 xl:columns-4 2xl:columns-5 md:[column-gap:1.25rem] lg:[column-gap:1.5rem] xl:[column-gap:1.75rem]">
         {categoryOrder.map((category) => {
           const techs = techByCategory[category];
@@ -140,11 +140,11 @@ export function TechList({
                 style={
                   isActive
                     ? {
-                      backgroundColor: `${CATEGORY_COLORS[category]}20`,
-                      color: CATEGORY_COLORS[category],
-                      borderColor: `${CATEGORY_COLORS[category]}40`,
-                      borderWidth: "1px",
-                    }
+                        backgroundColor: `${CATEGORY_COLORS[category]}20`,
+                        color: CATEGORY_COLORS[category],
+                        borderColor: `${CATEGORY_COLORS[category]}40`,
+                        borderWidth: "1px",
+                      }
                     : {}
                 }
               >

@@ -1,4 +1,3 @@
-import React from "react";
 import Image from "next/image";
 
 const TECH_ICONS: Record<string, string> = {
@@ -35,15 +34,15 @@ interface TechIconProps {
 }
 
 export function TechIcon({
-                           name,
-                           className = "h-5 w-auto",
-                           alt,
-                           decorative = false,
-                         }: TechIconProps) {
+  name,
+  className = "h-5 w-auto",
+  alt,
+  decorative = false,
+}: TechIconProps) {
   const iconPath = TECH_ICONS[name];
 
   if (!iconPath) {
-    console.warn(`TechIcon: Ícone "${name}" não encontrado`);
+    console.warn(`TechIcon: Icon "${name}" not found`);
     return null;
   }
 
@@ -62,9 +61,3 @@ export function TechIcon({
     />
   );
 }
-
-export function useTechIcon(name: string): boolean {
-  return name in TECH_ICONS;
-}
-
-export const AVAILABLE_TECH_ICONS = Object.keys(TECH_ICONS);
