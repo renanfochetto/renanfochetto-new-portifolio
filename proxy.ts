@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 const locales = ["en", "pt", "es"] as const;
-const defaultLocale = "en";
+const defaultLocale = "pt";
 
 function getPreferredLocale(request: NextRequest): string {
   const acceptLanguage = request.headers.get("accept-language");
@@ -33,7 +33,7 @@ export function proxy(request: NextRequest) {
   // ✅ SÓ processa raiz
   if (pathname === "/") {
     const preferredLocale = getPreferredLocale(request);
-    return NextResponse.redirect(new URL(`/${preferredLocale}`, request.url));
+    return NextResponse.redirect(new URL(`/${preferredLocale}`, request.url), 301);
   }
 
   return NextResponse.next();
